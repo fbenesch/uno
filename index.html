@@ -1,98 +1,502 @@
 <!doctype html>
+<!-- Uno Test Fixture website page v0.02, 2026-12-02. Board rev 0.206, firmware fw 0.63. v0.02: "In progress" section removed (Frank). -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arduino Uno Test Fixture</title>
-<meta name="description" content="An Arduino Uno based test fixture: design, hardware, firmware and results.">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uno Test Fixture</title>
+<meta name="description" content="An ESP32-S3 test fixture that checks classroom Arduino Uno boards for damage in about 27 seconds and hands them back ready to use.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column with a sticky contents rail on wide screens; tables scroll inside their own frames.
+   Palette from the bench: board-green solder mask, copper pads, silkscreen white, FR-4 tan. Page version v0.02. */
+:root {
+  --bg: #f7f8f5;
+  --panel: #eef1ea;
+  --fg: #1c2420;
+  --muted: #5a665f;
+  --line: #d5dbd1;
+  --accent: #0f6b4a;      /* solder-mask green */
+  --copper: #a8642a;      /* pad copper */
+  --pass: #1d7a3e; --warn: #a06a00; --fail: #b3261e;
+  --pass-bg: #e2f2e7; --warn-bg: #fbf0d6; --fail-bg: #fbe3e1;
+  --code-bg: #e8ece4;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111613; --panel: #18201b; --fg: #e3e9e4; --muted: #9aa8a0; --line: #2b362f;
+  --accent: #4cc191; --copper: #d99a5f;
+  --pass: #6fd08f; --warn: #e6b34d; --fail: #f08a80;
+  --pass-bg: #173323; --warn-bg: #33290f; --fail-bg: #3a1a17; --code-bg: #1d2620;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111613; --panel: #18201b; --fg: #e3e9e4; --muted: #9aa8a0; --line: #2b362f;
+  --accent: #4cc191; --copper: #d99a5f;
+  --pass: #6fd08f; --warn: #e6b34d; --fail: #f08a80;
+  --pass-bg: #173323; --warn-bg: #33290f; --fail-bg: #3a1a17; --code-bg: #1d2620;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 4rem; }
+.layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 3rem; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); gap: 0; } .rail { display: none; } }
+.rail nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); padding-top: 2rem; font-size: 14px; }
+.rail a { display: block; color: var(--muted); text-decoration: none; padding: 4px 0 4px 12px; border-left: 2px solid var(--line); }
+.rail a:hover, .rail a:focus-visible { color: var(--accent); border-left-color: var(--accent); }
+main { min-width: 0; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; margin: 0 0 .75rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.7rem; font-weight: 700; margin: 0 0 1rem; padding-top: 3rem; }
+h3 { font-size: 1.15rem; font-weight: 700; margin: 1.8rem 0 .5rem; }
+p, li { max-width: 68ch; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code, .mono { font-family: var(--font-mono); font-size: .86em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 3px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--copper); margin: 0 0 .5rem; }
+
+.hero { padding-block: 3rem 1rem; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+@media (max-width: 900px) { .hero { grid-template-columns: minmax(0, 1fr); padding-top: 2rem; } }
+.lede { font-size: 1.2rem; color: var(--fg); }
+.hero figure { margin: 0; }
+.hero img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); display: block; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: .5rem; }
+.specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 1.5rem 0 0; }
+.specs div { padding: .9rem .9rem .9rem 0; }
+.specs div + div { padding-left: .9rem; border-left: 1px solid var(--line); }
+.specs b { display: block; font-family: var(--font-display); font-size: 1.5rem; font-variant-numeric: tabular-nums; color: var(--accent); }
+.specs span { font-size: 13px; color: var(--muted); }
+@media (max-width: 560px) { .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .specs div:nth-child(3) { padding-left: 0; border-left: 0; } .specs div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+.tbl { overflow-x: auto; margin: 1rem 0 1.25rem; border: 1px solid var(--line); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--panel); font-family: var(--font-display); font-weight: 700; font-size: 13px; letter-spacing: .02em; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.mono { white-space: nowrap; }
+tfoot td { font-weight: 600; background: var(--panel); }
+
+.diagram { overflow-x: auto; margin: 1.25rem 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); padding: 12px; }
+.diagram svg { display: block; min-width: 760px; width: 100%; height: auto; }
+.diagram text { font-family: var(--font-body); }
+
+.callout { border: 1px solid var(--fail); background: var(--fail-bg); border-radius: 6px; padding: 1rem 1.2rem; margin: 1.25rem 0; }
+.callout h3 { margin-top: 0; color: var(--fail); }
+.callout ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps li { counter-increment: s; position: relative; padding-left: 2.4rem; margin-bottom: .6rem; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-family: var(--font-display); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+
+.verdicts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 1rem 0; }
+@media (max-width: 700px) { .verdicts { grid-template-columns: minmax(0, 1fr); } }
+.verdict { border-radius: 6px; padding: .8rem 1rem; border: 1px solid var(--line); }
+.verdict b { font-family: var(--font-mono); font-size: 15px; letter-spacing: .05em; }
+.verdict p { margin: .3rem 0 0; font-size: 15px; }
+.v-pass { background: var(--pass-bg); } .v-pass b { color: var(--pass); }
+.v-warn { background: var(--warn-bg); } .v-warn b { color: var(--warn); }
+.v-fail { background: var(--fail-bg); } .v-fail b { color: var(--fail); }
+
+.pill { display: inline-block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 1px 7px; border-radius: 99px; border: 1px solid currentColor; white-space: nowrap; }
+.p-done { color: var(--pass); } .p-hold { color: var(--warn); } .p-plan { color: var(--muted); } .p-design { color: var(--accent); }
+.status-list { list-style: none; padding: 0; margin: 1rem 0; border-top: 1px solid var(--line); }
+.status-list li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line); max-width: none; }
+@media (max-width: 560px) { .status-list li { grid-template-columns: minmax(0, 1fr); gap: .25rem; } }
+.status-list p { margin: .2rem 0 0; color: var(--muted); font-size: 15px; }
+
+.cmds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+@media (max-width: 700px) { .cmds { grid-template-columns: minmax(0, 1fr); } }
+.cmds dl { margin: 0; }
+.cmds dt { font-family: var(--font-mono); font-size: 14px; color: var(--accent); margin-top: .55rem; }
+.cmds dd { margin: 0; font-size: 15px; color: var(--muted); }
+
+.dl { border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.2rem; background: var(--panel); }
+.dl ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap nav">
-    <a class="brand" href="#top">Uno Test Fixture</a>
-    <nav>
-      <a href="#overview">Overview</a>
-      <a href="#hardware">Hardware</a>
-      <a href="#firmware">Firmware</a>
-      <a href="#results">Results</a>
-      <a href="#build-log">Build log</a>
-    </nav>
+
+<div class="wrap">
+<header class="hero">
+  <div>
+    <p class="eyebrow">Classroom electronics · Test fixture rev 0.206 · Firmware 0.63</p>
+    <h1>Uno Test Fixture</h1>
+    <p class="lede">A bench fixture that tells you, in under half a minute, whether a classroom Arduino Uno is healthy. Put the board on face down, press START, and read PASS, WARN or FAIL with a plain-language hint. A board that passes goes back with its bootloader and a Blink sketch, ready for the next student.</p>
+    <div class="specs">
+      <div><b>13</b><span>test steps per board</span></div>
+      <div><b>~27 s</b><span>per run, genuine Uno</span></div>
+      <div><b>20</b><span>Uno pins driven and measured</span></div>
+      <div><b>5</b><span>fixtures built</span></div>
+    </div>
   </div>
+  <figure>
+    <img src="images/fixture-rev0.206-complete.jpg" alt="3D render of the fixture board: ESP32-S3 DevKit and OLED on the left, plug-in measurement modules in the middle, and an Arduino Uno plugged in face down on the right." width="1400" height="1313">
+    <figcaption>Rev 0.206 with every module fitted and a Uno plugged in face down (render from the KiCad board).</figcaption>
+  </figure>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Arduino Uno project</p>
-      <h1>A test fixture for checking boards fast</h1>
-      <p class="lede">[PLACEHOLDER: one or two sentences on what the fixture tests and why it exists. Filled from the project summary.]</p>
-      <figure class="hero-img placeholder">Photo of the fixture (images/fixture.jpg)</figure>
-    </div>
-  </section>
+<div class="layout">
+<aside class="rail"><nav aria-label="Contents">
+  <a href="#why">What it does and why</a>
+  <a href="#how">How it works</a>
+  <a href="#run">The 13-step run</a>
+  <a href="#boards">Boards it tests</a>
+  <a href="#pinout">Wiring and pinout</a>
+  <a href="#use">How to use it</a>
+  <a href="#status">Current status</a>
+  <a href="#limits">Known limitations</a>
+  <a href="#code">Code and downloads</a>
+</nav></aside>
 
-  <section id="overview">
-    <div class="wrap">
-      <h2>Overview</h2>
-      <p>[PLACEHOLDER: the problem, the goal, and what a test run looks like.]</p>
-      <div class="cards">
-        <div class="card"><h3>What it tests</h3><p>[PLACEHOLDER]</p></div>
-        <div class="card"><h3>How it connects</h3><p>[PLACEHOLDER]</p></div>
-        <div class="card"><h3>Pass / fail</h3><p>[PLACEHOLDER]</p></div>
-      </div>
-    </div>
-  </section>
+<main>
 
-  <section id="hardware" class="alt">
-    <div class="wrap">
-      <h2>Hardware</h2>
-      <p>[PLACEHOLDER: board design notes.]</p>
-      <figure class="placeholder">Schematic (images/schematic.png)</figure>
-      <h3>Parts list</h3>
-      <table>
-        <thead><tr><th>Part</th><th>Qty</th><th>Notes</th></tr></thead>
-        <tbody>
-          <tr><td>Arduino Uno</td><td>1</td><td>Controller</td></tr>
-          <tr><td>[PLACEHOLDER]</td><td></td><td></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+<section id="why">
+<h2>What it does and why</h2>
+<p>Unos in a classroom get a hard life: wires pushed into the wrong header, 12 V on a 5 V pin, shorts on a breadboard, a board that "just stopped uploading". By eye a damaged Uno looks the same as a good one, and a half-working board costs a student a whole lab period. Checking every pin by hand with a meter takes far too long for a class set.</p>
+<p>The fixture checks the whole board automatically: all three ways of powering it (5V pin, barrel jack, USB), the voltage regulator, the ATmega328P chip and its 16 MHz clock, every digital and analog pin, shorts between pins, PWM, the serial pins, the four status LEDs and a real sketch upload through the USB port, the same way a student uploads from the Arduino IDE.</p>
+<p>When a board fails, the fixture says where and what that probably means. Many faults turn out to be a damaged ATmega328P, which sits in a socket on the Uno R3: swap in a spare chip, test again, and the board is back in service. The fixture also programs that new chip (bootloader and fuses) in the same run.</p>
+</section>
 
-  <section id="firmware">
-    <div class="wrap">
-      <h2>Firmware</h2>
-      <p>[PLACEHOLDER: how the sketch runs a test sequence.]</p>
-<pre><code>// [PLACEHOLDER: short excerpt of the sketch]
-void setup() {
-  Serial.begin(9600);
-}
-void loop() {
-}</code></pre>
-    </div>
-  </section>
+<section id="how">
+<h2>How it works</h2>
+<p>An <b>ESP32-S3</b> development board runs the test. It never touches the Uno directly: the ESP32 works at 3.3 V and the Uno at 5 V, so every signal passes through buffer chips, I/O expanders, multiplexers and a separate 16-bit ADC that all run at 5 V. The Uno plugs <b>face down</b> onto mirrored header pins on the fixture board, like an upside-down shield, so no loose wires are involved. Light sensors under the Uno's ON, L, TX and RX LEDs check that they light.</p>
 
-  <section id="results" class="alt">
-    <div class="wrap">
-      <h2>Results</h2>
-      <p>[PLACEHOLDER: test results, photos, lessons learned.]</p>
-    </div>
-  </section>
+<div class="diagram" role="img" aria-label="Block diagram of the fixture: the ESP32-S3 controls a 5 V I2C bus with two pin expanders, an ADC, a DAC and two current monitors; each of the 20 Uno pins is driven through a 1 kilohm resistor and read back through an analog multiplexer; three switched power paths feed the Uno's 5V pin, barrel jack and USB port.">
+<svg viewBox="0 0 980 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker>
+  </defs>
+  <style>
+    .b { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+    .k { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+    .u { fill: var(--bg); stroke: var(--copper); stroke-width: 2; }
+    .t { fill: var(--fg); font-size: 14px; font-weight: 600; }
+    .s { fill: var(--muted); font-size: 12px; }
+    .w { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+    .lab { fill: var(--copper); font-size: 11px; font-family: var(--font-mono); letter-spacing: .05em; }
+  </style>
+  <!-- controller -->
+  <rect class="k" x="20" y="150" width="170" height="150" rx="6"/>
+  <text class="t" x="35" y="178">ESP32-S3 DevKit</text>
+  <text class="s" x="35" y="198">test sequence, ISP, USB host</text>
+  <text class="s" x="35" y="216">OLED, LEDs, buzzer, START</text>
+  <text class="s" x="35" y="234">phone dashboard (own Wi-Fi)</text>
+  <text class="s" x="35" y="252">results log in flash</text>
+  <text class="lab" x="35" y="284">3.3 V SIDE</text>
 
-  <section id="build-log">
-    <div class="wrap">
-      <h2>Build log</h2>
-      <ol class="log">
-        <li><time>2026-12</time> [PLACEHOLDER: milestone]</li>
-      </ol>
-    </div>
-  </section>
-</main>
+  <!-- level shift / buffers -->
+  <rect class="b" x="240" y="120" width="150" height="58" rx="6"/>
+  <text class="t" x="252" y="144">I2C level shifter</text>
+  <text class="s" x="252" y="163">BSS138, 3.3 ↔ 5 V</text>
+  <rect class="b" x="240" y="200" width="150" height="74" rx="6"/>
+  <text class="t" x="252" y="224">Buffers</text>
+  <text class="s" x="252" y="243">74HCT125 out (ISP, UART)</text>
+  <text class="s" x="252" y="260">74LVC125A in (MISO, RX)</text>
+  <line class="w" x1="190" y1="175" x2="238" y2="150" marker-end="url(#ah)"/>
+  <line class="w" x1="190" y1="235" x2="238" y2="235" marker-end="url(#ah)"/>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p>&copy; 2026 Frank. Built with an Arduino Uno and a lot of jumper wire.</p>
-  </div>
+  <!-- 5V I2C bus -->
+  <text class="lab" x="440" y="30">5 V I2C BUS</text>
+  <line class="w" x1="390" y1="148" x2="430" y2="148"/>
+  <line class="w" x1="430" y1="40" x2="430" y2="148"/>
+  <line class="w" x1="430" y1="40" x2="960" y2="40"/>
+  <rect class="b" x="450" y="58" width="128" height="52" rx="6"/><text class="t" x="460" y="80">2× MCP23017</text><text class="s" x="460" y="98">drive H / L / Hi-Z</text>
+  <rect class="b" x="590" y="58" width="112" height="52" rx="6"/><text class="t" x="600" y="80">ADS1115</text><text class="s" x="600" y="98">16-bit ADC</text>
+  <rect class="b" x="714" y="58" width="112" height="52" rx="6"/><text class="t" x="724" y="80">MCP4725</text><text class="s" x="724" y="98">DAC → A0-A5</text>
+  <rect class="b" x="838" y="58" width="122" height="52" rx="6"/><text class="t" x="848" y="80">2× INA219</text><text class="s" x="848" y="98">current monitors</text>
+  <line class="w" x1="514" y1="40" x2="514" y2="58"/><line class="w" x1="646" y1="40" x2="646" y2="58"/><line class="w" x1="770" y1="40" x2="770" y2="58"/><line class="w" x1="899" y1="40" x2="899" y2="58"/>
+
+  <!-- pin channel -->
+  <rect class="b" x="450" y="150" width="252" height="96" rx="6"/>
+  <text class="t" x="462" y="174">20 pin channels (D0-D13, A0-A5)</text>
+  <text class="s" x="462" y="194">expander pin → 1 kΩ → Uno pin</text>
+  <text class="s" x="462" y="212">Uno side → 4.7 kΩ → 2× CD74HC4067 mux</text>
+  <text class="s" x="462" y="230">→ ADC and timing capture</text>
+  <line class="w" x1="514" y1="110" x2="514" y2="148" marker-end="url(#ah)"/>
+  <line class="w" x1="646" y1="148" x2="646" y2="112" marker-end="url(#ah)"/>
+  <line class="w" x1="390" y1="237" x2="448" y2="237" marker-end="url(#ah)"/>
+
+  <!-- Uno -->
+  <rect class="u" x="760" y="150" width="200" height="150" rx="6"/>
+  <text class="t" x="775" y="178">Uno under test</text>
+  <text class="s" x="775" y="198">face down on mirrored headers</text>
+  <text class="s" x="775" y="216">+ 2×3 ICSP socket</text>
+  <text class="s" x="775" y="234">light sensors under ON, L, TX, RX</text>
+  <text class="lab" x="775" y="284">5 V SIDE</text>
+  <line class="w" x1="702" y1="198" x2="758" y2="198" marker-end="url(#ah)"/>
+  <path class="w" d="M770 110 V128 H730 V146" marker-end="url(#ah)"/>
+
+  <!-- ISP route -->
+  <path class="w" d="M315 274 V320 H860 V302" marker-end="url(#ah)"/>
+  <text class="s" x="470" y="314">ICSP (MOSI, SCK, MISO, RESET) and UART on D0/D1</text>
+
+  <!-- USB host -->
+  <path class="w" d="M105 300 V470 H900 V302" marker-end="url(#ah)"/>
+  <text class="s" x="120" y="462">native USB (GPIO19/20) → USB-A socket → cable → Uno USB port</text>
+
+  <!-- power -->
+  <rect class="b" x="240" y="350" width="150" height="80" rx="6"/>
+  <text class="t" x="252" y="374">9 V 2 A adapter</text>
+  <text class="s" x="252" y="393">fuse → 5 V buck regulator</text>
+  <text class="s" x="252" y="411">crowbar at 6.05 V</text>
+  <rect class="b" x="450" y="350" width="252" height="80" rx="6"/>
+  <text class="t" x="462" y="374">Three switched Uno power paths</text>
+  <text class="s" x="462" y="393">5V pin: TPS2553, 250 mA limit</text>
+  <text class="s" x="462" y="410">USB VBUS: TPS2553, 500 mA limit</text>
+  <text class="s" x="462" y="427">barrel jack: LDO 5.7 V … 9 V steps</text>
+  <line class="w" x1="390" y1="390" x2="448" y2="390" marker-end="url(#ah)"/>
+  <path class="w" d="M702 390 H930 V302" marker-end="url(#ah)"/>
+  <text class="s" x="712" y="383">only one path on at a time</text>
+</svg>
+</div>
+
+<h3>The pin channel</h3>
+<p>Each of the 20 Uno pins has the same channel. An MCP23017 expander pin drives it high, low or leaves it floating through a <b>1 kΩ resistor</b>, which limits the current to 5 mA even into a dead short. The multiplexer taps the Uno side of that resistor, so one reading tells the fixture how hard the pin is fighting it. That catches weak outputs, leaky inputs and shorts with the same measurement. A 4.7 kΩ resistor in front of each multiplexer input protects it if a damaged Uno puts 9 V or more on its pins.</p>
+
+<h3>Power and protection</h3>
+<ul>
+  <li><b>One 9 V adapter</b> powers everything. A 5 V switching regulator makes the fixture's 5 V; an SCR crowbar shorts the 5 V rail at 6.05 V if that regulator ever fails, before 9 V can reach the 5 V chips.</li>
+  <li><b>5V pin path</b>: current-limited to 250 mA, with a diode so the Uno can't feed back into the fixture. The Uno runs at about 4.7 V here; pin and analog tests are measured against the Uno's own 5 V rail.</li>
+  <li><b>Barrel jack path</b>: an adjustable regulator steps the jack voltage from the full adapter voltage down to 5.7 V in 0.5 V steps to find a weak regulator or reverse-polarity diode. A switched 33 Ω load draws about 150 mA from the Uno's 5 V rail to check it holds up.</li>
+  <li><b>USB path</b>: the ESP32-S3 acts as a USB host. It powers the Uno through the fixture's USB-A socket (500 mA limit), finds the Uno's USB chip, resets it the way the IDE does and uploads a sketch.</li>
+  <li>Two INA219 monitors read the current on the 5 V paths and the barrel path. Any current above 150 mA, a current-limiter fault, or the Uno's 5 V rail above 5.5 V switches all power off at once.</li>
+</ul>
+</section>
+
+<section id="run">
+<h2>The 13-step run</h2>
+<p>Times measured on a genuine Uno R3 (fw 0.46 and later). Every step logs its measured values, not only pass or fail.</p>
+<div class="tbl"><table>
+<thead><tr><th class="num">#</th><th>Step</th><th>What the fixture does</th><th>Passes when</th><th class="num">Time</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td>Power, 5V pin</td><td>Holds the chip in reset and switches 5 V onto the Uno's 5V pin</td><td>10-150 mA (make limit lower), Uno 5V 4.50-5.10 V, 3.3V 3.2-3.4 V, ON LED lit</td><td class="num">0.7 s</td></tr>
+<tr><td class="num">2</td><td>Barrel jack</td><td>Adapter voltage into the barrel jack, then 150 mA load on the Uno's 5 V for 1 s</td><td>Uno 5V 4.9-5.1 V (at least 4.85 V under load), 3.3V OK, ON LED lit</td><td class="num">2.0 s</td></tr>
+<tr><td class="num">3</td><td>Low-voltage sweep</td><td>Steps the jack voltage 8.7, 8.2 … 5.7 V</td><td>Uno 5V stays at 4.75 V or more down to the make's limit (7.45 V for R3 boards)</td><td class="num">2.0 s</td></tr>
+<tr><td class="num">4</td><td>Chip ID</td><td>Reads the chip over ICSP</td><td>Signature <code>1E 95 0F</code> (ATmega328P); fuses and lock bits logged</td><td class="num">0.1 s</td></tr>
+<tr><td class="num">5</td><td>Program chip</td><td>Sets the Uno fuses, writes all 32 KB with the bootloader and a test program, EEPROM and lock bits, reads everything back</td><td>Verify OK, chip runs on its 16 MHz resonator</td><td class="num">6.8 s</td></tr>
+<tr><td class="num">6</td><td>Clock and link</td><td>Releases reset; the test program answers over D0/D1</td><td>Answers; 16 MHz within ±1 %</td><td class="num">2.7 s</td></tr>
+<tr><td class="num">7</td><td>Pin tests</td><td>D2-D13, A0-A5: output high (no load and 5 mA), output low (5 mA), input high, input low, pull-up; interrupts INT0/INT1 and pin-change</td><td>Within 328P datasheet limits, measured against the Uno's own 5 V</td><td class="num">1.4 s</td></tr>
+<tr><td class="num">8</td><td>Shorts</td><td>Walking one and walking zero across all pins</td><td>No pin follows another</td><td class="num">3.7 s</td></tr>
+<tr><td class="num">9</td><td>Analog inputs</td><td>0, 25, 50, 75 and 95 % of the Uno's 5 V into each of A0-A5 from the DAC</td><td><code>analogRead</code> within ±8 counts</td><td class="num">0.5 s</td></tr>
+<tr><td class="num">10</td><td>PWM</td><td>D3, D5, D6, D9, D10, D11 at 25, 50 and 75 %</td><td>490 Hz (980 Hz on D5/D6), duty ±2 %</td><td class="num">1.3 s</td></tr>
+<tr><td class="num">11</td><td>Serial pins</td><td>D0/D1 drive and read script</td><td>Levels OK</td><td class="num">0.6 s</td></tr>
+<tr><td class="num">12</td><td>L LED</td><td>Switches D13 on and off three times</td><td>L light sensor follows</td><td class="num">0.6 s</td></tr>
+<tr><td class="num">13</td><td>USB</td><td>Uno on USB power only: finds the USB device, resets it like the IDE, talks to the bootloader, uploads the final sketch, reads its message back; checks the jack takes over from USB</td><td>All OK; TX/RX LEDs flicker during the upload</td><td class="num">4.0 s</td></tr>
+</tbody>
+<tfoot><tr><td></td><td colspan="3">Total, genuine Uno R3</td><td class="num">26.3 s</td></tr></tfoot>
+</table></div>
+<p>A safety stop (over 150 mA, a current-limiter fault, the Uno's 5 V above 5.5 V, any pin above 5.3 V, or START pressed) switches every power path off before anything else. Otherwise the run keeps going so the result lists every problem, skipping only steps that can't work without an earlier one. A board that fails is run again by itself, up to 5 times, to tell a permanent fault from an intermittent one.</p>
+</section>
+
+<section id="boards">
+<h2>Boards it tests</h2>
+<p>The operator picks the board's <b>make</b>, because LED brightness and current draw differ between makers and all of them report the same USB ID. Each make has its own limits, learned from known-good boards (LED minimums about half the dimmest good board, current maximums about 1.5× the highest).</p>
+<div class="tbl"><table>
+<thead><tr><th>Make</th><th>Boards</th><th>Status on fw 0.63</th></tr></thead>
+<tbody>
+<tr><td class="mono">genuine</td><td>Arduino Uno R3</td><td><span class="pill p-done">full test</span> limits learned from 6 boards</td></tr>
+<tr><td class="mono">old</td><td>Older genuine R3s with dimmer LEDs</td><td><span class="pill p-done">full test</span> limits from 2 boards</td></tr>
+<tr><td class="mono">adeept</td><td>Adeept Uno R3</td><td><span class="pill p-done">full test</span> limits from 7 boards</td></tr>
+<tr><td class="mono">clone</td><td>Unbranded R3 clones with the 16U2 USB chip</td><td><span class="pill p-done">full test</span> limits from 9 boards</td></tr>
+<tr><td class="mono">r4</td><td>Arduino Uno R4 Minima</td><td><span class="pill p-done">supported</span> no ICSP on the RA4M1; the fixture loads its own test program over USB. Limits from 1 board</td></tr>
+<tr><td class="mono">smd</td><td>Uno-shaped boards with a soldered ATmega328PB and a CH340-type USB chip</td><td><span class="pill p-design">record only</span> electrical checks and USB upload judged; LED and current limits still learning</td></tr>
+<tr><td class="mono">redboard</td><td>SparkFun RedBoard Qwiic</td><td><span class="pill p-design">record only</span> test runs over the CH340 USB link</td></tr>
+<tr><td class="mono">other</td><td>Other 328P + 16U2 Unos</td><td><span class="pill p-design">record only</span></td></tr>
+</tbody></table></div>
+<p>"Record only" means the reading is shown and logged but never fails the board until enough known-good boards have been measured.</p>
+</section>
+
+<section id="pinout">
+<h2>Wiring and pinout</h2>
+<p>Everything is on one 4-layer board, 110.3 × 132.9 mm. The small parts come assembled from the board house; the ESP32-S3 DevKit, OLED and five measurement modules plug into sockets.</p>
+
+<h3>ESP32-S3 GPIO</h3>
+<div class="tbl"><table>
+<thead><tr><th>GPIO</th><th>Signal</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td class="mono">4, 5, 6, 7</td><td class="mono">LEDS_ON, L, TX, RX</td><td>Light sensors under the Uno's LEDs (ESP32 ADC)</td></tr>
+<tr><td class="mono">8, 9</td><td class="mono">SDA, SCL</td><td>I2C, 3.3 V side (OLED, Qwiic socket, level shifter)</td></tr>
+<tr><td class="mono">10</td><td class="mono">ESP_RST_OUT</td><td>Uno RESET through the 74HCT125</td></tr>
+<tr><td class="mono">11, 12, 13</td><td class="mono">MOSI, SCK, MISO</td><td>ICSP programming of the Uno's chip</td></tr>
+<tr><td class="mono">14</td><td class="mono">ESP_CAP</td><td>Timing capture from the multiplexer (PWM, clock)</td></tr>
+<tr><td class="mono">15, 16</td><td class="mono">ISP_EN_N, UART_EN_N</td><td>Enable the ICSP and UART buffers</td></tr>
+<tr><td class="mono">17, 18</td><td class="mono">ESP_TX, ESP_RX</td><td>UART to the test program on Uno D0/D1</td></tr>
+<tr><td class="mono">3</td><td class="mono">ESP_PINCHG</td><td>Pin-change interrupt from both expanders</td></tr>
+<tr><td class="mono">39, 40</td><td class="mono">EN_A, FAULT_A</td><td>Uno 5V pin switch (TPS2553, 250 mA)</td></tr>
+<tr><td class="mono">41, 42</td><td class="mono">EN_B, FAULT_B</td><td>USB VBUS switch (TPS2553, 500 mA)</td></tr>
+<tr><td class="mono">19, 20</td><td class="mono">USB D−, D+</td><td>Native USB host to the USB TO ARDUINO socket</td></tr>
+<tr><td class="mono">1, 2</td><td class="mono">LED_PASS, LED_FAIL</td><td>Green and red result LEDs</td></tr>
+<tr><td class="mono">21</td><td class="mono">BUZZER</td><td>5 V active buzzer</td></tr>
+<tr><td class="mono">47</td><td class="mono">BTN_START</td><td>START button</td></tr>
+</tbody></table></div>
+
+<h3>I2C addresses</h3>
+<div class="tbl"><table>
+<thead><tr><th>Address</th><th>Part</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td class="mono">0x20, 0x21</td><td>MCP23017 A and B</td><td>Drive the 20 pin channels; multiplexer selects; power-path and barrel-voltage controls</td></tr>
+<tr><td class="mono">0x40</td><td>INA219 #1 (Adafruit 904)</td><td>Current on the 5V-pin and USB paths</td></tr>
+<tr><td class="mono">0x41</td><td>INA219 #2 (Adafruit 904, A0 jumper bridged)</td><td>Current and voltage on the barrel path</td></tr>
+<tr><td class="mono">0x48</td><td>ADS1115 (Adafruit 1085)</td><td>A0 multiplexer output, A1 Uno 5V (2:1 divider), A2 Uno 3.3V, A3 DAC</td></tr>
+<tr><td class="mono">0x62</td><td>MCP4725 (Adafruit 935)</td><td>Test voltages into A0-A5 through a 74HC4051</td></tr>
+<tr><td class="mono">0x3C</td><td>SSD1306 0.96" OLED</td><td>Display (4-pin GND VCC SCL SDA, or a Qwiic OLED on J5)</td></tr>
+</tbody></table></div>
+
+<h3>Uno pin channels</h3>
+<p>Expander: A = MCP23017 at 0x20, B = 0x21. Multiplexer: U8 and U9 are the two CD74HC4067s. A0-A5 also get the DAC through the 74HC4051.</p>
+<div class="tbl"><table>
+<thead><tr><th>Uno pin</th><th>Driven by</th><th>Read on</th><th>Uno pin</th><th>Driven by</th><th>Read on</th></tr></thead>
+<tbody>
+<tr><td class="mono">D0</td><td class="mono">A GPB6</td><td class="mono">U8 I7</td><td class="mono">D10</td><td class="mono">A GPA4</td><td class="mono">U8 I10</td></tr>
+<tr><td class="mono">D1</td><td class="mono">A GPB5</td><td class="mono">U8 I6</td><td class="mono">D11</td><td class="mono">A GPA3</td><td class="mono">U8 I11</td></tr>
+<tr><td class="mono">D2</td><td class="mono">A GPB4</td><td class="mono">U8 I5</td><td class="mono">D12</td><td class="mono">A GPA2</td><td class="mono">U8 I12</td></tr>
+<tr><td class="mono">D3</td><td class="mono">A GPB3</td><td class="mono">U8 I4</td><td class="mono">D13</td><td class="mono">A GPA1</td><td class="mono">U8 I13</td></tr>
+<tr><td class="mono">D4</td><td class="mono">A GPB2</td><td class="mono">U8 I3</td><td class="mono">A0</td><td class="mono">A GPA0</td><td class="mono">U8 I14 · DAC 0</td></tr>
+<tr><td class="mono">D5</td><td class="mono">A GPB1</td><td class="mono">U8 I2</td><td class="mono">A1</td><td class="mono">B GPB6</td><td class="mono">U8 I15 · DAC 1</td></tr>
+<tr><td class="mono">D6</td><td class="mono">A GPB0</td><td class="mono">U8 I1</td><td class="mono">A2</td><td class="mono">B GPA0</td><td class="mono">U9 I3 · DAC 2</td></tr>
+<tr><td class="mono">D7</td><td class="mono">B GPB5</td><td class="mono">U8 I0</td><td class="mono">A3</td><td class="mono">B GPA1</td><td class="mono">U9 I2 · DAC 3</td></tr>
+<tr><td class="mono">D8</td><td class="mono">A GPA6</td><td class="mono">U8 I8</td><td class="mono">A4</td><td class="mono">B GPA2</td><td class="mono">U9 I1 · DAC 4</td></tr>
+<tr><td class="mono">D9</td><td class="mono">A GPA5</td><td class="mono">U8 I9</td><td class="mono">A5</td><td class="mono">B GPA3</td><td class="mono">U9 I0 · DAC 5</td></tr>
+</tbody></table></div>
+
+<h3>Uno power and control pins</h3>
+<div class="tbl"><table>
+<thead><tr><th>Uno pin</th><th>Fixture connection</th></tr></thead>
+<tbody>
+<tr><td class="mono">5V</td><td>Switched 5 V (TPS2553, 250 mA) through a diode; read on the ADC through a 2:1 divider</td></tr>
+<tr><td class="mono">3.3V</td><td>Read on the ADC</td></tr>
+<tr><td class="mono">RESET</td><td>ICSP reset line (header and ICSP pin 5)</td></tr>
+<tr><td class="mono">ICSP 1, 3, 4, 6</td><td>MISO, SCK, MOSI, GND into a 2×3 socket (ICSP pin 2, 5 V, not connected)</td></tr>
+<tr><td class="mono">Barrel jack</td><td>Plug cable from the J3 screw terminal (switched, adjustable 5.7-9 V)</td></tr>
+<tr><td class="mono">USB port</td><td>USB A-B cable from the USB TO ARDUINO socket</td></tr>
+<tr><td class="mono">VIN, IOREF, AREF, SDA, SCL</td><td>Not connected</td></tr>
+</tbody></table></div>
+
+<h3>Test pads</h3>
+<p>Ten labelled pads between the DevKit and the Uno, top to bottom: <span class="mono">GND, 5V, 3V3, UNO 5V, BARREL, 9V, VBUS, GND, MEAS</span> (multiplexer output) and <span class="mono">PINCHG</span>.</p>
+</section>
+
+<section id="use">
+<h2>How to use it</h2>
+
+<div class="callout" role="note">
+<h3>Safety rules</h3>
+<ul>
+<li><b>BARE UNO ONLY.</b> No shields, wires or modules on the board, and take it out of any case. Only the fixture's own USB cable and barrel plug go into the Uno.</li>
+<li><b>Plug the barrel plug into the fixture before you plug the adapter into the wall.</b></li>
+<li>Use a 9 V adapter with a 5.5 × 2.1 mm centre-positive plug. Above 13 V the fixture refuses to start and shows ADAPTER?.</li>
+<li>Only 5 V Uno-type boards go in the Uno slot. Some 3.3 V boards (ESP32 and RP2350 boards in the Uno shape) fit mechanically, and the fixture can't recognise them yet.</li>
+<li>Program the DevKit only through its port marked COM. Never use the port marked USB: its pins drive the fixture's USB TO ARDUINO socket.</li>
+<li>If the 5 V crowbar fires, unplug the adapter and find the cause (usually the 5 V regulator) before powering up again.</li>
+</ul>
+</div>
+
+<h3>Testing a board</h3>
+<ol class="steps">
+<li>Power the fixture. After the power-up check (all seven I2C chips, adapter voltage, fixture 5 V, barrel voltage steps, DAC/ADC loop) the display shows READY, the make and the counts.</li>
+<li>Choose the make: hold START for 2 s, press to step through the makes, hold 2 s to save. Or pick it on the phone.</li>
+<li>Press the Uno face down onto the pins. Plug its USB cable into the USB TO ARDUINO socket and the barrel cable into its jack.</li>
+<li>Press START. The run starts when you let go and takes about 27 seconds.</li>
+<li>Read the result on the display, the LEDs and the buzzer. Leave a failed board in place until the final answer appears, because the fixture re-tests it by itself.</li>
+</ol>
+
+<div class="verdicts">
+  <div class="verdict v-pass"><b>PASS</b><p>Green LED, one beep. Every check is within the make's limits. The board keeps Blink and prints "Uno tested OK" at 9600 baud.</p></div>
+  <div class="verdict v-warn"><b>WARN</b><p>Green and red, two beeps. Everything electrical passed, but an LED is dimmer than that make's boards. Usually the wrong make is set.</p></div>
+  <div class="verdict v-fail"><b>FAIL</b><p>Red, three beeps. A check failed. The display names it, says what it probably means and suggests a fix, such as "swap the 328P".</p></div>
+</div>
+<p>After retries a failure is reported as permanent (FAIL), intermittent (FAIL, intermittent: not fit for students) or a one-off (PASS *). UNO LIVE means the Uno already had power from somewhere else, so nothing was switched on.</p>
+
+<h3>Phone dashboard</h3>
+<p>Each fixture opens its own Wi-Fi network (<span class="mono">UnoTester-N</span>); no internet or app is needed. Scan the QR code on the display, join, and the dashboard opens at <span class="mono">http://4.3.2.1</span>. It shows the live step, the Uno's current as a chart, the verdict with what each problem probably means, full run details with every measured value, the last 20 runs and a CSV download of the whole log. Several phones can watch; one controls Start, Stop and Re-run.</p>
+
+<h3>First-time setup</h3>
+<ol class="steps">
+<li>Install the Arduino IDE 2.x and the <b>esp32 by Espressif Systems</b> board package, version 3.3.x. No other libraries are needed.</li>
+<li>Connect the DevKit's COM port to the PC. Tools menu, in the menu's own order: Board <b>ESP32S3 Dev Module</b>; Port: the DevKit's COM port; USB CDC On Boot Disabled; CPU Frequency 240MHz (WiFi); Core Debug Level None; USB DFU On Boot Disabled; Erase All Flash Before Sketch Upload Disabled (Enabled wipes the results log); Events Run On Core 1; Flash Mode QIO 80MHz; Flash Size 4MB (32Mb); JTAG Adapter Disabled; Arduino Runs On Core 1; USB Firmware MSC On Boot Disabled; Partition Scheme <b>Custom</b> (uses <code>partitions.csv</code>); PSRAM Disabled; Upload Mode UART0 / Hardware CDC; Upload Speed 921600; USB Mode Hardware CDC and JTAG; Zigbee Mode Disabled.</li>
+<li>Open <code>UnoTester/UnoTester.ino</code> and upload. Serial Monitor at 115200 baud, line ending Newline.</li>
+<li>Type <code>fixture N</code> to number the fixture (it names the Wi-Fi network), then <code>selftest</code> with no Uno fitted, and <code>sensors</code> to check the four light sensors.</li>
+<li>Run a few known-good boards with <code>verbose on</code>, then one known-bad board, to confirm it fails where it should.</li>
+</ol>
+
+<h3>Serial Monitor commands</h3>
+<div class="cmds">
+<dl>
+<dt>start / stop</dt><dd>Start a run, or stop and switch everything off</dd>
+<dt>id 17 · id 9 smd</dt><dd>Board number from its sticker, optionally with the make</dd>
+<dt>brand genuine</dt><dd>Set the make: genuine, adeept, clone, old, r4, smd, redboard, other</dd>
+<dt>verbose on|off</dt><dd>Print every single reading</dd>
+<dt>selftest · check · sensors</dt><dd>Fixture self-test, power-up check, light-sensor test</dd>
+</dl>
+<dl>
+<dt>limits · counts</dt><dd>Show the pass/fail limits and the run counters</dd>
+<dt>log · log 20 · log clear</dt><dd>Print the saved runs as CSV</dd>
+<dt>exclude 48 · include 48 · excluded</dt><dd>Keep a run out of the learned limits, or use it again</dd>
+<dt>isp · pin5v</dt><dd>Bench diagnostics for the ICSP lines and the 5V-pin path</dd>
+<dt>wifi · wifi off · help</dt><dd>Wi-Fi details, Wi-Fi off until restart, the full list</dd>
+</dl>
+</div>
+</section>
+
+<section id="status">
+<h2>Current status</h2>
+<p class="eyebrow">As of December 2, 2026</p>
+<ul class="status-list">
+<li><span><span class="pill p-done">built</span></span><div><b>Five fixtures on board rev 0.206</b><p>Boards arrived November 12, 2026. Fixtures 1-3 have been in use since November, and fixture 3 is fully validated. Fixtures 4 and 5 were set up on November 30 and pass on a genuine Uno; their runs on the reference board set are still to do.</p></div></li>
+<li><span><span class="pill p-done">current</span></span><div><b>Firmware 0.63</b><p>Released December 2, 2026. A genuine Uno R3 passes all 13 steps in about 26-27 s. Learned limits for genuine, old, Adeept and clone boards and the Uno R4 Minima; SMD 328PB boards and the SparkFun RedBoard Qwiic run with limits still being learned.</p></div></li>
+<li><span><span class="pill p-done">fixed</span></span><div><b>SMD boards with an ATmega328PB</b><p>These never answered the fixture's ICSP. fw 0.63 lets the chip run for 300 ms before entering programming mode, and the first such board now passes in 26.8 s with full ICSP programming. A second board of the same design is not tested yet.</p></div></li>
+<li><span><span class="pill p-hold">to do</span></span><div><b>Roll fw 0.63 out to every fixture</b><p>And collect more runs on smd, redboard and other boards so their limits can move from "record only" to pass/fail.</p></div></li>
+</ul>
+</section>
+
+<section id="limits">
+<h2>Known limitations</h2>
+<p>On board rev 0.206 with fw 0.63:</p>
+<ul>
+<li><b>No 3.3 V board guard.</b> IOREF isn't sensed, so a 3.3 V board in the Uno shape would be driven at 5 V. The safety rule above covers it until the next board revision.</li>
+<li><b>Not tested:</b> the VIN header pin, AREF, the reset button, the USB chip's own ICSP header and firmware, and SPI and I2C at speed (those pins are tested as plain I/O).</li>
+<li><b>Regulator behaviour above the adapter's own voltage</b> isn't tested, and intermittent or heat-related faults can slip through a single run.</li>
+<li><b>The SMD 328PB design</b> has its L and TX LEDs where the R3 has none, so rev 0.206 has no sensor under them (the L LED step is skipped). Those boards also never hand power over from USB to the jack; that is shown as a note, not a failure.</li>
+<li><b>Boards with a CH340 USB chip</b> are only supported as make smd or redboard. The USB ID can't tell genuine from clone boards, so the operator has to pick the make.</li>
+<li><b>Keep the 9 V adapter plugged in</b> whenever the DevKit is connected to a PC. Without it, a little 3.3 V leaks into the unpowered 5 V side and the display can freeze. A hardware fix is on the next revision's list.</li>
+<li><b>The run log has no clock of its own.</b> Run times come from the first phone that opens the dashboard; without one, runs are identified by number only.</li>
+<li><b>Arduino Nano, Mega and Due</b> aren't supported. Runtime tests of a student's own sketch are possible with this hardware but not written in the firmware.</li>
+<li>Rev 0.206 boards need a small patch: a 1 kΩ resistor stacked on R65 so the 5 V crowbar doesn't fire at power-on. The next revision has the corrected value.</li>
+</ul>
+</section>
+
+<section id="code">
+<h2>Code and downloads</h2>
+<p>The firmware is written for this fixture and runs in the Arduino IDE with only the Espressif ESP32 core. It uses no third-party Arduino libraries; the phone dashboard is its own small web page (no GPL dashboard library).</p>
+<div class="dl">
+<b>Firmware fw 0.63</b>, December 2, 2026
+<p><a href="downloads/uno-tester-firmware-fw0.63.zip">uno-tester-firmware-fw0.63.zip</a> (about 380 KB)</p>
+
+<ul>
+<li><code>UnoTester/</code>: the ESP32-S3 sketch</li>
+<li><code>UnoAgent/</code>: the test program written into the Uno's chip in step 5</li>
+<li><code>UnoFinal/</code>: the Blink sketch every passing Uno keeps</li>
+<li><code>R4Agent/</code>: the test program for the Uno R4 Minima</li>
+<li><code>tools/</code>: Python scripts that regenerate the pin map, chip images, dashboard page and hint texts</li>
+<li><code>README.md</code>, <code>CHANGELOG.md</code>, the test outline, the per-board coverage table and the table of hints</li>
+</ul>
+</div>
+<p><b>Third-party pieces:</b> the 5×7 font from Adafruit GFX (BSD licence, notice kept in <code>font5x7.h</code>); the QR encoder follows Project Nayuki's QR Code generator (MIT licence); and the standard Optiboot bootloader image from the Arduino AVR core (GPL v2, source at github.com/Optiboot/optiboot), stored as data and written onto each Uno, the same bootloader a Uno ships with.</p>
+</section>
+
+<footer>
+Uno Test Fixture summary v0.02 · December 2, 2026 · board rev 0.206 · firmware fw 0.63
 </footer>
+</main>
+</div>
+</div>
 </body>
 </html>
