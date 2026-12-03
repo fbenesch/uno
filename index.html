@@ -1,9 +1,10 @@
 <!doctype html>
-<!-- Uno Test Fixture website page v0.02, 2026-12-02. Board rev 0.206, firmware fw 0.63. v0.02: "In progress" section removed (Frank). -->
+<!-- Uno Test Fixture website page v0.03, 2026-12-02. Board rev 0.206, firmware fw 0.63. v0.03: CC BY-NC-ND 4.0 licence and trademark notice. v0.02: "In progress" section removed. (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
 <title>Uno Test Fixture</title>
 <meta name="description" content="An ESP32-S3 test fixture that checks classroom Arduino Uno boards for damage in about 27 seconds and hands them back ready to use.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: one reading column with a sticky contents rail on wide screens; tables scroll inside their own frames.
-   Palette from the bench: board-green solder mask, copper pads, silkscreen white, FR-4 tan. Page version v0.02. */
+   Palette from the bench: board-green solder mask, copper pads, silkscreen white, FR-4 tan. Page version v0.03. */
 :root {
   --bg: #f7f8f5;
   --panel: #eef1ea;
@@ -123,7 +124,6 @@ html { scroll-behavior: smooth; }
 .brand { display: block; width: min(780px, 100%); margin: 0 auto; padding-top: 2rem; } .brand img { display: block; width: 100%; height: auto; box-sizing: border-box; }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand img{background:#f4f2ee;border-radius:8px;padding:10px 16px;}}
 :root[data-theme="dark"] .brand img{background:#f4f2ee;border-radius:8px;padding:10px 16px;}
-
 </style>
 </head>
 <body>
@@ -159,6 +159,7 @@ html { scroll-behavior: smooth; }
   <a href="#status">Current status</a>
   <a href="#limits">Known limitations</a>
   <a href="#code">Code and downloads</a>
+  <a href="#licence">Licence and credit</a>
 </nav></aside>
 
 <main>
@@ -494,11 +495,27 @@ html { scroll-behavior: smooth; }
 <li><code>README.md</code>, <code>CHANGELOG.md</code>, the test outline, the per-board coverage table and the table of hints</li>
 </ul>
 </div>
-<p><b>Third-party pieces:</b> the 5×7 font from Adafruit GFX (BSD licence, notice kept in <code>font5x7.h</code>); the QR encoder follows Project Nayuki's QR Code generator (MIT licence); and the standard Optiboot bootloader image from the Arduino AVR core (GPL v2, source at github.com/Optiboot/optiboot), stored as data and written onto each Uno, the same bootloader a Uno ships with.</p>
+<p>The firmware is published so you can read and inspect it. It is licensed CC BY-NC-ND 4.0, like the rest of this page (see below).</p>
+</section>
+
+<section id="licence">
+<h2>Licence and credit</h2>
+<p>The text, diagrams, pictures, specifications and firmware source on this page and in the download package are © 2026 Myrtle Technologies and licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)</a>, except for the third-party pieces listed below.</p>
+<div class="tbl"><table>
+<thead><tr><th>You may</th><th>You may not</th></tr></thead>
+<tbody><tr>
+<td>View, download and inspect the material, and share unchanged copies for non-commercial purposes, as long as you credit the work and link to the licence.</td>
+<td>Use it for commercial purposes, or share changed or adapted versions of it.</td>
+</tr></tbody></table></div>
+<p><b>How to credit:</b> <span class="mono">"Uno Test Fixture" by Myrtle Technologies, myrtletech.com/uno, licensed CC BY-NC-ND 4.0.</span></p>
+<p><b>Name and logo:</b> the Myrtle Technologies name and logo are not covered by this licence and may not be used without written permission.</p>
+<p><b>Other trademarks:</b> Arduino and Uno are trademarks of Arduino SA. ESP32 is a trademark of Espressif Systems. This project is not affiliated with or endorsed by either company.</p>
+<p><b>Third-party pieces keep their own licences:</b> the 5×7 font from Adafruit GFX (BSD licence, notice kept in <code>font5x7.h</code>); the QR encoder, which follows Project Nayuki's QR Code generator (MIT licence); and the standard Optiboot bootloader image from the Arduino AVR core (GPL v2, source at github.com/Optiboot/optiboot). The fixture stores that image as data and writes it onto each Uno. It is the same bootloader that a Uno ships with.</p>
+<p>For any other use, including commercial use, ask for permission through myrtletech.com.</p>
 </section>
 
 <footer>
-Uno Test Fixture summary v0.02 · December 2, 2026 · board rev 0.206 · firmware fw 0.63
+Uno Test Fixture summary v0.03 · December 2, 2026 · board rev 0.206 · firmware fw 0.63<br>© 2026 Myrtle Technologies · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a> · Name and logo not licensed
 </footer>
 </main>
 </div>
