@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Uno Test Fixture website page v0.03, 2026-12-02. Board rev 0.206, firmware fw 0.63. v0.03: CC BY-NC-ND 4.0 licence and trademark notice. v0.02: "In progress" section removed. (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
+<!-- Uno Test Fixture website page v0.04, 2026-12-05. Board rev 0.206, firmware fw 0.74. v0.04: firmware fw 0.74 (Uno R4 WiFi, make auto, save/restore/look-only), Myrtle Technologies logo in the package. v0.03: CC BY-NC-ND 4.0 licence and trademark notice. v0.02: "In progress" section removed. (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -132,7 +132,7 @@ html { scroll-behavior: smooth; }
 <a class="brand" href="/"><img src="images/myrtle-technologies-logo.png" width="1200" height="242" alt="Myrtle Technologies"></a>
 <header class="hero">
   <div>
-    <p class="eyebrow">Classroom electronics · Test fixture rev 0.206 · Firmware 0.63</p>
+    <p class="eyebrow">Classroom electronics · Test fixture rev 0.206 · Firmware 0.74</p>
     <h1>Uno Test Fixture</h1>
     <p class="lede">A bench fixture that tells you, in under half a minute, whether a classroom Arduino Uno is healthy. Put the board on face down, press START, and read PASS, WARN or FAIL with a plain-language hint. A board that passes goes back with its bootloader and a Blink sketch, ready for the next student.</p>
     <div class="specs">
@@ -304,20 +304,22 @@ html { scroll-behavior: smooth; }
 
 <section id="boards">
 <h2>Boards it tests</h2>
-<p>The operator picks the board's <b>make</b>, because LED brightness and current draw differ between makers and all of them report the same USB ID. Each make has its own limits, learned from known-good boards (LED minimums about half the dimmest good board, current maximums about 1.5× the highest).</p>
+<p>The operator picks the board's <b>make</b> (or sets <span class="mono">auto</span>, see below), because LED brightness and current draw differ between makers and all of them report the same USB ID. Each make has its own limits, learned from known-good boards (LED minimums about half the dimmest good board, current maximums about 1.5× the highest).</p>
 <div class="tbl"><table>
-<thead><tr><th>Make</th><th>Boards</th><th>Status on fw 0.63</th></tr></thead>
+<thead><tr><th>Make</th><th>Boards</th><th>Status on fw 0.74</th></tr></thead>
 <tbody>
 <tr><td class="mono">genuine</td><td>Arduino Uno R3</td><td><span class="pill p-done">full test</span> limits learned from 6 boards</td></tr>
 <tr><td class="mono">old</td><td>Older genuine R3s with dimmer LEDs</td><td><span class="pill p-done">full test</span> limits from 2 boards</td></tr>
 <tr><td class="mono">adeept</td><td>Adeept Uno R3</td><td><span class="pill p-done">full test</span> limits from 7 boards</td></tr>
 <tr><td class="mono">clone</td><td>Unbranded R3 clones with the 16U2 USB chip</td><td><span class="pill p-done">full test</span> limits from 9 boards</td></tr>
-<tr><td class="mono">r4</td><td>Arduino Uno R4 Minima</td><td><span class="pill p-done">supported</span> no ICSP on the RA4M1; the fixture loads its own test program over USB. Limits from 1 board</td></tr>
+<tr><td class="mono">r4</td><td>Arduino Uno R4 Minima</td><td><span class="pill p-done">supported</span> no ICSP on the RA4M1; the fixture loads its own test program over USB. Limits from 1 board. Saving and putting back the board's own program works since fw 0.74</td></tr>
+<tr><td class="mono">r4wifi</td><td>Arduino Uno R4 WiFi</td><td><span class="pill p-done">supported</span> since fw 0.64: test program loaded through the USB bridge, data both ways through the bridge, and an optional Wi-Fi join, data and brownout check (<span class="mono">r4net</span>). Higher current cutoffs for its ESP32-S3 module. Limits from 1 board</td></tr>
 <tr><td class="mono">smd</td><td>Uno-shaped boards with a soldered ATmega328PB and a CH340-type USB chip</td><td><span class="pill p-design">record only</span> electrical checks and USB upload judged; LED and current limits still learning</td></tr>
 <tr><td class="mono">redboard</td><td>SparkFun RedBoard Qwiic</td><td><span class="pill p-design">record only</span> test runs over the CH340 USB link</td></tr>
 <tr><td class="mono">other</td><td>Other 328P + 16U2 Unos</td><td><span class="pill p-design">record only</span></td></tr>
 </tbody></table></div>
 <p>"Record only" means the reading is shown and logged but never fails the board until enough known-good boards have been measured.</p>
+<p><b>Make auto</b> (since fw 0.69): the fixture finds the make before each run. The Uno R4 WiFi and Minima, the RedBoard and CH340 SMD boards are recognised by their USB chip, current and pull-ups. Boards with a 328P and a 16U2 all look the same to the fixture, so for those it takes the make from the results log or asks on the display.</p>
 </section>
 
 <section id="pinout">
@@ -408,7 +410,7 @@ html { scroll-behavior: smooth; }
 <h3>Testing a board</h3>
 <ol class="steps">
 <li>Power the fixture. After the power-up check (all seven I2C chips, adapter voltage, fixture 5 V, barrel voltage steps, DAC/ADC loop) the display shows READY, the make and the counts.</li>
-<li>Choose the make: hold START for 2 s, press to step through the makes, hold 2 s to save. Or pick it on the phone.</li>
+<li>Choose the make (or <span class="mono">auto</span>): hold START for 2 s, press to step through the makes, hold 2 s to save. Or pick it on the phone.</li>
 <li>Press the Uno face down onto the pins. Plug its USB cable into the USB TO ARDUINO socket and the barrel cable into its jack.</li>
 <li>Press START. The run starts when you let go and takes about 27 seconds.</li>
 <li>Read the result on the display, the LEDs and the buzzer. Leave a failed board in place until the final answer appears, because the fixture re-tests it by itself.</li>
@@ -424,6 +426,14 @@ html { scroll-behavior: smooth; }
 <h3>Phone dashboard</h3>
 <p>Each fixture opens its own Wi-Fi network (<span class="mono">UnoTester-N</span>); no internet or app is needed. Scan the QR code on the display, join, and the dashboard opens at <span class="mono">http://4.3.2.1</span>. It shows the live step, the Uno's current as a chart, the verdict with what each problem probably means, full run details with every measured value, the last 20 runs and a CSV download of the whole log. Several phones can watch; one controls Start, Stop and Re-run.</p>
 
+<h3>Save, restore and look-only</h3>
+<p>Since fw 0.70 the fixture can keep a board exactly as it came, for competition boards or to debug a student's program without its source. You get machine code, not the .ino.</p>
+<ul>
+<li><b>Save:</b> <code>save</code> (or the phone) reads the board's program without writing anything: all of flash, EEPROM, fuses and lock bits over ICSP on 328P boards, and the sketch area over USB on an Uno R4 Minima. The phone offers it as .hex (or .bin for the R4) to upload elsewhere or disassemble. An Uno R4 WiFi can't be saved yet.</li>
+<li><b>Restore:</b> <code>restore N</code> writes a save back and checks every byte, onto the same board or a second one for a swap test.</li>
+<li><b>Run modes:</b> <code>mode normal</code> runs the full test and leaves Blink. <code>mode restore</code> saves the program, runs the full test, then puts the program back and checks it. <code>mode look</code> writes nothing and checks power, jack, low-voltage sweep, chip ID, USB and bootloader only; results read PASS-LOOK, WARN-LOOK or FAIL-LOOK and are never re-run automatically.</li>
+</ul>
+
 <h3>First-time setup</h3>
 <ol class="steps">
 <li>Install the Arduino IDE 2.x and the <b>esp32 by Espressif Systems</b> board package, version 3.3.x. No other libraries are needed.</li>
@@ -438,7 +448,7 @@ html { scroll-behavior: smooth; }
 <dl>
 <dt>start / stop</dt><dd>Start a run, or stop and switch everything off</dd>
 <dt>id 17 · id 9 smd</dt><dd>Board number from its sticker, optionally with the make</dd>
-<dt>brand genuine</dt><dd>Set the make: genuine, adeept, clone, old, r4, smd, redboard, other</dd>
+<dt>brand genuine</dt><dd>Set the make: genuine, adeept, clone, old, r4, r4wifi, smd, redboard, other, or auto</dd>
 <dt>verbose on|off</dt><dd>Print every single reading</dd>
 <dt>selftest · check · sensors</dt><dd>Fixture self-test, power-up check, light-sensor test</dd>
 </dl>
@@ -447,6 +457,8 @@ html { scroll-behavior: smooth; }
 <dt>log · log 20 · log clear</dt><dd>Print the saved runs as CSV</dd>
 <dt>exclude 48 · include 48 · excluded</dt><dd>Keep a run out of the learned limits, or use it again</dd>
 <dt>isp · pin5v</dt><dd>Bench diagnostics for the ICSP lines and the 5V-pin path</dd>
+<dt>mode normal|restore|look</dt><dd>Full test, test and put the program back, or look-only</dd>
+<dt>save · sketches · restore 7</dt><dd>Save the board's program, list saves, put save 7 back</dd>
 <dt>wifi · wifi off · help</dt><dd>Wi-Fi details, Wi-Fi off until restart, the full list</dd>
 </dl>
 </div>
@@ -457,15 +469,15 @@ html { scroll-behavior: smooth; }
 <p class="eyebrow">As of December 2, 2026</p>
 <ul class="status-list">
 <li><span><span class="pill p-done">built</span></span><div><b>Five fixtures on board rev 0.206</b><p>Boards arrived November 12, 2026. Fixtures 1-3 have been in use since November, and fixture 3 is fully validated. Fixtures 4 and 5 were set up on November 30 and pass on a genuine Uno; their runs on the reference board set are still to do.</p></div></li>
-<li><span><span class="pill p-done">current</span></span><div><b>Firmware 0.63</b><p>Released December 2, 2026. A genuine Uno R3 passes all 13 steps in about 26-27 s. Learned limits for genuine, old, Adeept and clone boards and the Uno R4 Minima; SMD 328PB boards and the SparkFun RedBoard Qwiic run with limits still being learned.</p></div></li>
+<li><span><span class="pill p-done">current</span></span><div><b>Firmware 0.74</b><p>Released December 4, 2026. A genuine Uno R3 passes all 13 steps in about 26-27 s. New since 0.63: the Uno R4 WiFi (fw 0.64), make auto (fw 0.69), and save, restore and look-only runs (fw 0.70). The first R4 Minima save and put-back passed on hardware with fw 0.74. Learned limits for genuine, old, Adeept and clone boards and both Uno R4s; SMD 328PB boards and the SparkFun RedBoard Qwiic run with limits still being learned.</p></div></li>
 <li><span><span class="pill p-done">fixed</span></span><div><b>SMD boards with an ATmega328PB</b><p>These never answered the fixture's ICSP. fw 0.63 lets the chip run for 300 ms before entering programming mode, and the first such board now passes in 26.8 s with full ICSP programming. A second board of the same design is not tested yet.</p></div></li>
-<li><span><span class="pill p-hold">to do</span></span><div><b>Roll fw 0.63 out to every fixture</b><p>And collect more runs on smd, redboard and other boards so their limits can move from "record only" to pass/fail.</p></div></li>
+<li><span><span class="pill p-hold">to do</span></span><div><b>Roll fw 0.74 out to every fixture</b><p>And collect more runs on smd, redboard, other and R4 WiFi boards so their limits can move from "record only" to pass/fail.</p></div></li>
 </ul>
 </section>
 
 <section id="limits">
 <h2>Known limitations</h2>
-<p>On board rev 0.206 with fw 0.63:</p>
+<p>On board rev 0.206 with fw 0.74:</p>
 <ul>
 <li><b>No 3.3 V board guard.</b> IOREF isn't sensed, so a 3.3 V board in the Uno shape would be driven at 5 V. The safety rule above covers it until the next board revision.</li>
 <li><b>Not tested:</b> the VIN header pin, AREF, the reset button, the USB chip's own ICSP header and firmware, and SPI and I2C at speed (those pins are tested as plain I/O).</li>
@@ -483,16 +495,16 @@ html { scroll-behavior: smooth; }
 <h2>Code and downloads</h2>
 <p>The firmware is written for this fixture and runs in the Arduino IDE with only the Espressif ESP32 core. It uses no third-party Arduino libraries; the phone dashboard is its own small web page (no GPL dashboard library).</p>
 <div class="dl">
-<b>Firmware fw 0.63</b>, December 2, 2026
-<p><a href="downloads/uno-tester-firmware-fw0.63.zip">uno-tester-firmware-fw0.63.zip</a> (about 380 KB)</p>
+<b>Firmware fw 0.74</b>, December 4, 2026
+<p><a href="downloads/uno-tester-firmware-fw0.74.zip">uno-tester-firmware-fw0.74.zip</a> (about 630 KB)</p>
 
 <ul>
 <li><code>UnoTester/</code>: the ESP32-S3 sketch</li>
 <li><code>UnoAgent/</code>: the test program written into the Uno's chip in step 5</li>
 <li><code>UnoFinal/</code>: the Blink sketch every passing Uno keeps</li>
-<li><code>R4Agent/</code>: the test program for the Uno R4 Minima</li>
+<li><code>R4Agent/</code>: the test program for the Uno R4 Minima and R4 WiFi</li>
 <li><code>tools/</code>: Python scripts that regenerate the pin map, chip images, dashboard page and hint texts</li>
-<li><code>README.md</code>, <code>CHANGELOG.md</code>, the test outline, the per-board coverage table and the table of hints</li>
+<li><code>README.md</code>, <code>CHANGELOG.md</code> and the table of hints</li>
 </ul>
 </div>
 <p>The firmware is published so you can read and inspect it. It is licensed CC BY-NC-ND 4.0, like the rest of this page (see below).</p>
@@ -515,7 +527,7 @@ html { scroll-behavior: smooth; }
 </section>
 
 <footer>
-Uno Test Fixture summary v0.03 · December 2, 2026 · board rev 0.206 · firmware fw 0.63<br>© 2026 Myrtle Technologies · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a> · Name and logo not licensed
+Uno Test Fixture summary v0.04 · December 5, 2026 · board rev 0.206 · firmware fw 0.74<br>© 2026 Myrtle Technologies · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a> · Name and logo not licensed
 </footer>
 </main>
 </div>
