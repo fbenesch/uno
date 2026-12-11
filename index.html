@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Uno Test Fixture website page v0.04, 2026-12-05. Board rev 0.206, firmware fw 0.74. v0.04: firmware fw 0.74 (Uno R4 WiFi, make auto, save/restore/look-only), Myrtle Technologies logo in the package. v0.03: CC BY-NC-ND 4.0 licence and trademark notice. v0.02: "In progress" section removed. (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
+<!-- Uno Test Fixture website page v0.06, 2026-12-10. Board rev 0.206, firmware fw 0.74. v0.06: gallery v0.02, last photo = render with all modules fitted and no Uno (was the bare board). v0.05: Photos section (square thumbnail grid + click-to-enlarge viewer) with the fixture kit promo photos. v0.04: firmware fw 0.74 (Uno R4 WiFi, make auto, save/restore/look-only), Myrtle Technologies logo in the package. v0.03: CC BY-NC-ND 4.0 licence and trademark notice. v0.02: "In progress" section removed. (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: one reading column with a sticky contents rail on wide screens; tables scroll inside their own frames.
-   Palette from the bench: board-green solder mask, copper pads, silkscreen white, FR-4 tan. Page version v0.03. */
+   Palette from the bench: board-green solder mask, copper pads, silkscreen white, FR-4 tan. Page version v0.06. */
 :root {
   --bg: #f7f8f5;
   --panel: #eef1ea;
@@ -159,6 +159,7 @@ html { scroll-behavior: smooth; }
   <a href="#status">Current status</a>
   <a href="#limits">Known limitations</a>
   <a href="#code">Code and downloads</a>
+  <a href="#photos">Photos</a>
   <a href="#licence">Licence and credit</a>
 </nav></aside>
 
@@ -510,6 +511,96 @@ html { scroll-behavior: smooth; }
 <p>The firmware is published so you can read and inspect it. It is licensed CC BY-NC-ND 4.0, like the rest of this page (see below).</p>
 </section>
 
+<!-- Photo gallery v0.02 (2026-12-10) for the Uno Test Fixture page. Square thumbnail grid + click-to-enlarge viewer.
+     v0.02: last tile is now a render with every module fitted and no Uno (was the bare board). v0.01: first version.
+     Self-contained: section + styles + script; images in images/gallery/. Class names start with gal- so they don't clash with the site.
+     (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
+<section id="photos" class="gal">
+<h2>Photos</h2>
+<p>Each fixture kit packs into a padded hard case: the fixture on top in its own foam cut-out, the 9 V adapter and USB cables in pockets underneath, and a how-to label on the bottom of the case. Click or tap a picture to see it larger.</p>
+<ul class="gal-grid">
+  <li><a href="images/gallery/fixture-kit-case-closed-labelled-v0.01-large.jpg" data-w="2000" data-h="1467"><img src="images/gallery/fixture-kit-case-closed-labelled-v0.01-thumb.jpg" width="640" height="640" loading="lazy" alt="Closed black hard case with an Arduino Tester label on the lid."></a><span class="gal-cap">The fixture kit, closed.</span></li>
+  <li><a href="images/gallery/fixture-kit-case-open-with-fixture-v0.01-large.jpg" data-w="1413" data-h="2000"><img src="images/gallery/fixture-kit-case-open-with-fixture-v0.01-thumb.jpg" width="640" height="640" loading="lazy" alt="Open hard case with the fixture board sitting in a foam cut-out."></a><span class="gal-cap">Open: the fixture sits in its own foam cut-out.</span></li>
+  <li><a href="images/gallery/fixture-kit-fixture-in-foam-v0.04-large.jpg" data-w="2000" data-h="1592"><img src="images/gallery/fixture-kit-fixture-in-foam-v0.04-thumb.jpg" width="640" height="640" loading="lazy" alt="Close-up of the fixture board in the case: ESP32-S3 DevKit, display, measurement modules and the face-down Uno slot."></a><span class="gal-cap">Close-up of the fixture in the case.</span></li>
+  <li><a href="images/gallery/fixture-kit-bottom-layer-adapter-cables-v0.01-large.jpg" data-w="2000" data-h="1756"><img src="images/gallery/fixture-kit-bottom-layer-adapter-cables-v0.01-thumb.jpg" width="640" height="640" loading="lazy" alt="Bottom layer of the case: 9 V power adapter and blue USB cables in foam pockets."></a><span class="gal-cap">Under the fixture: 9 V adapter and USB cables.</span></li>
+  <li><a href="images/gallery/fixture-kit-case-bottom-how-to-label-v0.01-large.jpg" data-w="2000" data-h="1635"><img src="images/gallery/fixture-kit-case-bottom-how-to-label-v0.01-thumb.jpg" width="640" height="640" loading="lazy" alt="Bottom of the case with a printed how-to-use label and a QR code to this page."></a><span class="gal-cap">How-to label on the case, with a QR code to this page.</span></li>
+  <li><a href="images/gallery/fixture-rev0.206-modules-no-uno-render-v0.01-large.jpg" data-w="2000" data-h="1750"><img src="images/gallery/fixture-rev0.206-modules-no-uno-render-v0.01-thumb.jpg" width="640" height="640" loading="lazy" alt="3D render of the fixture board rev 0.206 with the ESP32-S3 DevKit, display and all measurement modules fitted, and no Uno plugged in."></a><span class="gal-cap">The fixture with every module fitted, no Uno (render).</span></li>
+</ul>
+
+<dialog class="gal-view" aria-label="Photo viewer">
+  <figure>
+    <img alt="">
+    <figcaption><span class="gal-vcap"></span> <span class="gal-count"></span></figcaption>
+  </figure>
+  <button type="button" class="gal-btn gal-prev" aria-label="Previous photo">&#8249;</button>
+  <button type="button" class="gal-btn gal-next" aria-label="Next photo">&#8250;</button>
+  <button type="button" class="gal-btn gal-close" aria-label="Close">&#215;</button>
+</dialog>
+
+<style>
+/* Square tiles, never cropped: the photos are cut-outs on white, so a white tile with the whole kit reads cleaner than a crop. */
+.gal-grid { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 640px) { .gal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.gal-grid li { max-width: none; margin: 0; }
+.gal-grid a { display: block; aspect-ratio: 1; background: #fff; border: 1px solid var(--line, #d5dbd1); border-radius: 6px; overflow: hidden; }
+.gal-grid img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .25s ease; }
+.gal-grid a:hover img, .gal-grid a:focus-visible img { transform: scale(1.04); }
+.gal-grid a:focus-visible { outline: 2px solid var(--accent, #0f6b4a); outline-offset: 2px; }
+.gal-cap { display: block; font-size: 13px; color: var(--muted, #5a665f); margin-top: .4rem; line-height: 1.35; }
+
+.gal-view { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; margin: 0; overflow: hidden; }
+.gal-view::backdrop { background: rgba(10, 14, 12, .88); }
+.gal-view figure { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 64px 16px; box-sizing: border-box; }
+.gal-view img { max-width: 100%; max-height: calc(100% - 3rem); object-fit: contain; background: #fff; border-radius: 6px; display: block; }
+.gal-view figcaption { color: #e3e9e4; font-size: 15px; margin-top: .75rem; text-align: center; }
+.gal-count { color: #9aa8a0; font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; margin-left: .5rem; }
+.gal-btn { position: absolute; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 30px; line-height: 1; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.gal-btn:hover, .gal-btn:focus-visible { background: rgba(255,255,255,.3); outline: none; }
+.gal-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+.gal-next { right: 10px; top: 50%; transform: translateY(-50%); }
+.gal-close { right: 10px; top: 10px; font-size: 26px; }
+@media (max-width: 640px) { .gal-view figure { padding: 56px 8px 12px; } .gal-prev, .gal-next { top: auto; bottom: 12px; transform: none; } .gal-view img { max-height: calc(100% - 5.5rem); } }
+@media (prefers-reduced-motion: reduce) { .gal-grid img { transition: none; } }
+</style>
+
+<script>
+/* Viewer: <dialog> gives the focus trap, Esc to close and focus return for free.
+   Without JavaScript each thumbnail is still a plain link to the large picture. */
+(function () {
+  var root = document.querySelector('.gal'); if (!root) return;
+  var links = Array.prototype.slice.call(root.querySelectorAll('.gal-grid a'));
+  var dlg = root.querySelector('.gal-view');
+  if (!dlg || typeof dlg.showModal !== 'function') return; // very old browser: links keep working
+  var img = dlg.querySelector('img'), cap = dlg.querySelector('.gal-vcap'), cnt = dlg.querySelector('.gal-count');
+  var i = 0;
+  function show(n) {
+    i = (n + links.length) % links.length;
+    var a = links[i];
+    img.src = a.href; img.alt = a.querySelector('img').alt;
+    img.width = +a.dataset.w; img.height = +a.dataset.h;
+    cap.textContent = a.parentNode.querySelector('.gal-cap').textContent;
+    cnt.textContent = (i + 1) + ' / ' + links.length;
+    [i + 1, i - 1].forEach(function (k) { new Image().src = links[(k + links.length) % links.length].href; }); // preload neighbours
+  }
+  links.forEach(function (a, n) { a.addEventListener('click', function (e) { e.preventDefault(); show(n); dlg.showModal(); }); });
+  dlg.querySelector('.gal-prev').addEventListener('click', function () { show(i - 1); });
+  dlg.querySelector('.gal-next').addEventListener('click', function () { show(i + 1); });
+  dlg.querySelector('.gal-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.tagName === 'FIGURE') dlg.close(); }); // click outside the photo closes
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { show(i - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); }
+  });
+  var x0 = null; // swipe on phones
+  dlg.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+  });
+})();
+</script>
+</section>
+
 <section id="licence">
 <h2>Licence and credit</h2>
 <p>The text, diagrams, pictures, specifications and firmware source on this page and in the download package are © 2026 Myrtle Technologies and licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)</a>, except for the third-party pieces listed below.</p>
@@ -527,7 +618,7 @@ html { scroll-behavior: smooth; }
 </section>
 
 <footer>
-Uno Test Fixture summary v0.04 · December 5, 2026 · board rev 0.206 · firmware fw 0.74<br>© 2026 Myrtle Technologies · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a> · Name and logo not licensed
+Uno Test Fixture summary v0.06 · December 10, 2026 · board rev 0.206 · firmware fw 0.74<br>© 2026 Myrtle Technologies · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a> · Name and logo not licensed
 </footer>
 </main>
 </div>
