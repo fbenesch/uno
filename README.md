@@ -1,4 +1,4 @@
-# Uno Test Fixture: website package v0.08
+# Uno Test Fixture: website package v0.09
 
 2026-12-17. Board rev 0.206, firmware fw 0.89.
 
@@ -8,6 +8,7 @@
 - `gallery-snippet-v0.02.html`: the same Photos section on its own (HTML + CSS + JS), for pasting into a live page that already differs from this index.html. Paste it just before the Licence section, add `<a href="#photos">Photos</a>` to the contents list, and upload `images/gallery/` next to the page.
 - `downloads/uno-tester-firmware-fw0.89.zip`: the released firmware fw 0.89 (release-0.89, 2026-12-17), unchanged from Drive Current/firmware: UnoTester, UnoAgent 0.03, UnoFinal, R4Agent 0.06 with both compiled images, tools, README, CHANGELOG, LICENSE, NOTICE, interpretation table v0.03 and release notes v0.02 (67 files).
 
+v0.09 (2026-12-17): results section wording: "16 boards checked in under 20 minutes" in place of "about 30 seconds" per board.
 v0.08 (2026-12-17): new section "69 % of used and unknown Arduino Unos back in service" (16 used school Unos, December 2026: 11 passed, 5 set aside with a cause each), linked from the contents list.
 v0.07 (2026-12-17): firmware fw 0.89 (released 2026-12-17) replaces fw 0.74, from capabilities fact sheet v0.04 section 10 and release notes v0.02: What's new section; boards table (smd and other full test, only redboard record only); make auto with FTDI and "Wrong make"; new Serial Monitor commands; empty-slot first power-up and baseline in first-time setup; R4 and look-only run times; kit cables; current status of 2026-12-17; known limitations. Personal names taken out of this README.
 v0.06 (2026-12-10): gallery v0.02: the last picture is now a render of the fixture with every module fitted and no Uno, replacing the bare-board render.
