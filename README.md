@@ -1,4 +1,4 @@
-# Uno Test Fixture: website package v0.10
+# Uno Test Fixture: website package v0.11
 
 2026-12-17. Board rev 0.206, firmware fw 0.89.
 
@@ -6,8 +6,9 @@
 - `images/fixture-rev0.206-complete.jpg`: 3D render of the fixture with every module and a Uno fitted (used on the page). `fixture-rev0.206-bare-board.jpg`: the bare board, spare. `myrtle-technologies-logo.png`: the Myrtle Technologies logo in the page header (links to myrtletech.com).
 - `images/gallery/`: photo gallery pictures (v0.06). Each picture has a `-thumb.jpg` (640 px square, white padding, never cropped) for the grid and a `-large.jpg` (2000 px long edge) for the viewer. The version in each name is the promo photo version it was made from.
 - `gallery-snippet-v0.02.html`: the same Photos section on its own (HTML + CSS + JS), for pasting into a live page that already differs from this index.html. Paste it just before the Licence section, add `<a href="#photos">Photos</a>` to the contents list, and upload `images/gallery/` next to the page.
-- `downloads/uno-tester-firmware-fw0.89.zip`: the released firmware fw 0.89 (release-0.89, 2026-12-17), unchanged from Drive Current/firmware: UnoTester, UnoAgent 0.03, UnoFinal, R4Agent 0.06 with both compiled images, tools, README, CHANGELOG, LICENSE, NOTICE, interpretation table v0.03 and release notes v0.02 (67 files).
+- `downloads/uno-tester-firmware-fw0.89.zip`: the released firmware fw 0.89 (release-0.89, 2026-12-17), with personal names taken out of comments and docs (Author: Myrtle Technologies; no code changes; same file in Drive Current/firmware, 729,480 bytes): UnoTester, UnoAgent 0.03, UnoFinal, R4Agent 0.06 with both compiled images, tools, README, CHANGELOG, LICENSE, NOTICE, interpretation table v0.03 and release notes v0.02 (67 files).
 
+v0.11 (2026-12-17): firmware zip replaced by the cleaned fw 0.89 zip (personal names taken out, Author: Myrtle Technologies). Page text unchanged.
 v0.10 (2026-12-17): results section wording: "of unknown condition" moved up; added "about $200 worth of boards kept in service, four of them genuine Arduino R3s".
 v0.09 (2026-12-17): results section wording: "16 boards checked in under 20 minutes" in place of "about 30 seconds" per board.
 v0.08 (2026-12-17): new section "69 % of used and unknown Arduino Unos back in service" (16 used school Unos, December 2026: 11 passed, 5 set aside with a cause each), linked from the contents list.
