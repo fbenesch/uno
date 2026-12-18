@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Uno Test Fixture website page v0.11, 2026-12-17. Board rev 0.206, firmware fw 0.89. v0.11: firmware download replaced by the fw 0.89 zip with personal names taken out (Author: Myrtle Technologies); page text unchanged. v0.10: results section wording: "of unknown condition" moved up; about $200 worth of boards kept in service, four of them genuine R3s. v0.09: results section wording: "16 boards checked in under 20 minutes" (was "about 30 seconds" per board). v0.08: new section "69 % of used and unknown Unos back in service" (a box of 16 used school Unos, December 2026). v0.07: firmware fw 0.89 (released 2026-12-17) from capabilities fact sheet v0.04 and release notes v0.02: What's new section, boards table (smd and other now full test; only redboard record only), make auto with FTDI and "Wrong make", new Serial Monitor commands, empty-slot first power-up and baseline in first-time setup, R4 and look-only run times, kit cables, current status of 2026-12-17, known limitations, download fw 0.89. v0.06: gallery v0.02, last photo = render with all modules fitted and no Uno (was the bare board). v0.05: Photos section (square thumbnail grid + click-to-enlarge viewer) with the fixture kit promo photos. v0.04: firmware fw 0.74 (Uno R4 WiFi, make auto, save/restore/look-only), Myrtle Technologies logo in the package. v0.03: CC BY-NC-ND 4.0 licence and trademark notice. v0.02: "In progress" section removed. (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
+<!-- Uno Test Fixture website page v0.12, 2026-12-18. Board rev 0.206, firmware fw 0.89. v0.12: "Other boards" note under the 13-step table (SMD, R4 and RedBoard differences, R4 WiFi current cutoffs), from the fw 0.89 README. v0.11: firmware download replaced by the fw 0.89 zip with personal names taken out (Author: Myrtle Technologies); page text unchanged. v0.10: results section wording: "of unknown condition" moved up; about $200 worth of boards kept in service, four of them genuine R3s. v0.09: results section wording: "16 boards checked in under 20 minutes" (was "about 30 seconds" per board). v0.08: new section "69 % of used and unknown Unos back in service" (a box of 16 used school Unos, December 2026). v0.07: firmware fw 0.89 (released 2026-12-17) from capabilities fact sheet v0.04 and release notes v0.02: What's new section, boards table (smd and other now full test; only redboard record only), make auto with FTDI and "Wrong make", new Serial Monitor commands, empty-slot first power-up and baseline in first-time setup, R4 and look-only run times, kit cables, current status of 2026-12-17, known limitations, download fw 0.89. v0.06: gallery v0.02, last photo = render with all modules fitted and no Uno (was the bare board). v0.05: Photos section (square thumbnail grid + click-to-enlarge viewer) with the fixture kit promo photos. v0.04: firmware fw 0.74 (Uno R4 WiFi, make auto, save/restore/look-only), Myrtle Technologies logo in the package. v0.03: CC BY-NC-ND 4.0 licence and trademark notice. v0.02: "In progress" section removed. (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: one reading column with a sticky contents rail on wide screens; tables scroll inside their own frames.
-   Palette from the bench: board-green solder mask, copper pads, silkscreen white, FR-4 tan. Page version v0.11. */
+   Palette from the bench: board-green solder mask, copper pads, silkscreen white, FR-4 tan. Page version v0.12. */
 :root {
   --bg: #f7f8f5;
   --panel: #eef1ea;
@@ -332,7 +332,13 @@ html { scroll-behavior: smooth; }
 </table></div>
 <p><b>Run times by board:</b> about 27 s for a genuine Uno R3 or an SMD board; about 20 s for an Uno R4 WiFi or Minima (the first run on a new R4 board takes longer while the fixture loads its test program); about 10 s for a look-only run.</p>
 <p>Step 2 also checks the fixture's own barrel current sensor on every run. Step 12 on an Uno R4 WiFi also checks all 96 LEDs of its LED matrix. Step 13 works with three kinds of USB chip: the 16U2 (Arduino-style), the CH340 and the FTDI FT232R.</p>
-<p>A safety stop (over 150 mA, a current-limiter fault, the Uno's 5 V above 5.5 V, any pin above 5.3 V, or START pressed) switches every power path off before anything else. Otherwise the run keeps going so the result lists every problem, skipping only steps that can't work without an earlier one. A board that fails is run again by itself, up to 5 times, to tell a permanent fault from an intermittent one.</p>
+<p><b>Other boards.</b> The table above is a genuine Uno R3 run. Other makes run the same 13 steps with these differences:</p>
+<ul>
+<li><b>SMD boards</b> are programmed over ICSP in step 5 like an R3; a real ATmega328PB reports signature <code>1E 95 16</code>. If the chip doesn't answer on ICSP, step 4 loads the test program through the board's USB bootloader and step 5 is skipped. Boards with the LEDs in one column skip step 12.</li>
+<li><b>Uno R4 Minima and R4 WiFi</b> have no ICSP. Step 4 reads the RA4M1's part number and unique ID and loads the fixture's own test program over USB when the board doesn't already have it. The R4 WiFi's ESP32-S3 module needs more current, so its safety cutoffs are higher: 220 mA on the 5V pin, 300 mA on USB and 250 mA on the barrel jack (350 mA with the 150 mA load on), instead of 150 mA (260 mA with the load).</li>
+<li><b>SparkFun RedBoard Qwiic</b>: its USB chip drives D0, so steps 6-12 talk to the test program over USB instead of D0/D1, and step 11 is skipped.</li>
+</ul>
+<p>A safety stop (over 150 mA, more on an R4 WiFi; a current-limiter fault, the Uno's 5 V above 5.5 V, any pin above 5.3 V, or START pressed) switches every power path off before anything else. Otherwise the run keeps going so the result lists every problem, skipping only steps that can't work without an earlier one. A board that fails is run again by itself, up to 5 times, to tell a permanent fault from an intermittent one.</p>
 </section>
 
 <section id="boards">
@@ -670,7 +676,7 @@ html { scroll-behavior: smooth; }
 </section>
 
 <footer>
-Uno Test Fixture summary v0.11 · December 17, 2026 · board rev 0.206 · firmware fw 0.89<br>© 2026 Myrtle Technologies · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a> · Name and logo not licensed
+Uno Test Fixture summary v0.12 · December 18, 2026 · board rev 0.206 · firmware fw 0.89<br>© 2026 Myrtle Technologies · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a> · Name and logo not licensed
 </footer>
 </main>
 </div>

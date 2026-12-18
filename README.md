@@ -1,6 +1,6 @@
-# Uno Test Fixture: website package v0.11
+# Uno Test Fixture: website package v0.12
 
-2026-12-17. Board rev 0.206, firmware fw 0.89.
+2026-12-18. Board rev 0.206, firmware fw 0.89.
 
 - `index.html`: the website page (self-contained; loads fonts from Google Fonts). Upload it with `LICENSE.md`, `NOTICE.md` and the `images/` and `downloads/` folders next to it, keeping the folder names, and the picture and download link work as they are.
 - `images/fixture-rev0.206-complete.jpg`: 3D render of the fixture with every module and a Uno fitted (used on the page). `fixture-rev0.206-bare-board.jpg`: the bare board, spare. `myrtle-technologies-logo.png`: the Myrtle Technologies logo in the page header (links to myrtletech.com).
@@ -8,6 +8,7 @@
 - `gallery-snippet-v0.02.html`: the same Photos section on its own (HTML + CSS + JS), for pasting into a live page that already differs from this index.html. Paste it just before the Licence section, add `<a href="#photos">Photos</a>` to the contents list, and upload `images/gallery/` next to the page.
 - `downloads/uno-tester-firmware-fw0.89.zip`: the released firmware fw 0.89 (release-0.89, 2026-12-17), with personal names taken out of comments and docs (Author: Myrtle Technologies; no code changes; same file in Drive Current/firmware, 729,480 bytes): UnoTester, UnoAgent 0.03, UnoFinal, R4Agent 0.06 with both compiled images, tools, README, CHANGELOG, LICENSE, NOTICE, interpretation table v0.03 and release notes v0.02 (67 files).
 
+v0.12 (2026-12-18): "Other boards" note under the 13-step table: how SMD, Uno R4 and RedBoard runs differ from the genuine R3 run, and the R4 WiFi's higher current cutoffs (from the fw 0.89 README).
 v0.11 (2026-12-17): firmware zip replaced by the cleaned fw 0.89 zip (personal names taken out, Author: Myrtle Technologies). Page text unchanged.
 v0.10 (2026-12-17): results section wording: "of unknown condition" moved up; added "about $200 worth of boards kept in service, four of them genuine Arduino R3s".
 v0.09 (2026-12-17): results section wording: "16 boards checked in under 20 minutes" in place of "about 30 seconds" per board.
