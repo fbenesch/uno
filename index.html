@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Uno Test Fixture website page v0.12, 2026-12-17. Board rev 0.206, firmware fw 0.89. v0.12: "Other boards" note under the 13-step table (SMD, R4 and RedBoard differences, R4 WiFi current cutoffs), from the fw 0.89 README. v0.11: firmware download replaced by the fw 0.89 zip with personal names taken out (Author: Myrtle Technologies); page text unchanged. v0.10: results section wording: "of unknown condition" moved up; about $200 worth of boards kept in service, four of them genuine R3s. v0.09: results section wording: "16 boards checked in under 20 minutes" (was "about 30 seconds" per board). v0.08: new section "69 % of used and unknown Unos back in service" (a box of 16 used school Unos, December 2026). v0.07: firmware fw 0.89 (released 2026-12-17) from capabilities fact sheet v0.04 and release notes v0.02: What's new section, boards table (smd and other now full test; only redboard record only), make auto with FTDI and "Wrong make", new Serial Monitor commands, empty-slot first power-up and baseline in first-time setup, R4 and look-only run times, kit cables, current status of 2026-12-17, known limitations, download fw 0.89. v0.06: gallery v0.02, last photo = render with all modules fitted and no Uno (was the bare board). v0.05: Photos section (square thumbnail grid + click-to-enlarge viewer) with the fixture kit promo photos. v0.04: firmware fw 0.74 (Uno R4 WiFi, make auto, save/restore/look-only), Myrtle Technologies logo in the package. v0.03: CC BY-NC-ND 4.0 licence and trademark notice. v0.02: "In progress" section removed. (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
+<!-- Uno Test Fixture website page v0.13, 2026-12-18. Board rev 0.206, firmware fw 0.92. v0.13: firmware fw 0.92 (released 2026-12-18) replaces fw 0.89, from the fw 0.92 release notes v0.02 and README: What's new, the four results (PASS, PASS with note, FAIL, DON'T USE; CHECK FIXTURE and NOT TESTED) with an illustration of the new result screen, phone dashboard, make auto (16U2 boards classified after the run), commands, status, known limitations, download; every section now folds open and shut (click its heading), with a few open by default. v0.12: "Other boards" note under the 13-step table (SMD, R4 and RedBoard differences, R4 WiFi current cutoffs), from the fw 0.89 README. v0.11: firmware download replaced by the fw 0.89 zip with personal names taken out (Author: Myrtle Technologies); page text unchanged. v0.10: results section wording: "of unknown condition" moved up; about $200 worth of boards kept in service, four of them genuine R3s. v0.09: results section wording: "16 boards checked in under 20 minutes" (was "about 30 seconds" per board). v0.08: new section "69 % of used and unknown Unos back in service" (a box of 16 used school Unos, December 2026). v0.07: firmware fw 0.89 (released 2026-12-17) from capabilities fact sheet v0.04 and release notes v0.02: What's new section, boards table (smd and other now full test; only redboard record only), make auto with FTDI and "Wrong make", new Serial Monitor commands, empty-slot first power-up and baseline in first-time setup, R4 and look-only run times, kit cables, current status of 2026-12-17, known limitations, download fw 0.89. v0.06: gallery v0.02, last photo = render with all modules fitted and no Uno (was the bare board). v0.05: Photos section (square thumbnail grid + click-to-enlarge viewer) with the fixture kit promo photos. v0.04: firmware fw 0.74 (Uno R4 WiFi, make auto, save/restore/look-only), Myrtle Technologies logo in the package. v0.03: CC BY-NC-ND 4.0 licence and trademark notice. v0.02: "In progress" section removed. (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: one reading column with a sticky contents rail on wide screens; tables scroll inside their own frames.
-   Palette from the bench: board-green solder mask, copper pads, silkscreen white, FR-4 tan. Page version v0.12. */
+   Palette from the bench: board-green solder mask, copper pads, silkscreen white, FR-4 tan. Page version v0.13. */
 :root {
   --bg: #f7f8f5;
   --panel: #eef1ea;
@@ -124,6 +124,39 @@ html { scroll-behavior: smooth; }
 .brand { display: block; width: min(780px, 100%); margin: 0 auto; padding-top: 2rem; } .brand img { display: block; width: 100%; height: auto; box-sizing: border-box; }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .brand img{background:#f4f2ee;border-radius:8px;padding:10px 16px;}}
 :root[data-theme="dark"] .brand img{background:#f4f2ee;border-radius:8px;padding:10px 16px;}
+/* v0.13: folding sections. Each section is a <details>; its heading is the <summary>. Links to a section open it. */
+.fold > summary, .sub > summary { list-style: none; cursor: pointer; }
+.fold > summary::-webkit-details-marker, .sub > summary::-webkit-details-marker { display: none; }
+.fold > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1rem; padding: 2.2rem 0 .9rem; border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+.fold > summary h2 { padding-top: 0; margin: 0; grid-column: 1; }
+.fold > summary .fold-hint { grid-column: 1; font-size: 14px; color: var(--muted); }
+.fold[open] > summary .fold-hint { display: none; }
+.fold > summary::after { content: "+"; grid-column: 2; grid-row: 1 / span 2; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; color: var(--accent); }
+.fold[open] > summary::after { content: "\2212"; }
+.fold > summary:hover h2, .fold > summary:focus-visible h2 { color: var(--accent); }
+.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.sub { margin: 1.4rem 0 0; border: 1px solid var(--line); border-radius: 6px; padding: 0 1rem; }
+.sub > summary { padding: .7rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.sub > summary h3 { margin: 0; }
+.sub > summary::after { content: "Show"; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.sub[open] > summary::after { content: "Hide"; }
+.sub[open] { padding-bottom: .8rem; }
+.fold-all { font: inherit; font-size: 13px; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; margin: 0 0 .8rem 12px; cursor: pointer; }
+.fold-all:hover, .fold-all:focus-visible { border-color: var(--accent); }
+@media print { .fold > summary::after, .sub > summary::after, .fold-hint, .fold-all { display: none; } }
+
+/* the four results; DON'T USE is the strongest red */
+.verdicts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+.verdict-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; margin: 1rem 0; }
+@media (max-width: 900px) { .verdict-wrap { grid-template-columns: minmax(0, 1fr); } }
+.v-note { background: var(--pass-bg); } .v-note b { color: var(--pass); }
+.v-dont { background: var(--fail-bg); border-color: var(--fail); border-width: 2px; } .v-dont b { color: var(--fail); }
+.oled-fig { margin: 0; }
+.oled { background: #05080a; color: #dfe9ff; font-family: var(--font-mono); font-size: 14px; line-height: 1.45; padding: 10px 12px 8px; border-radius: 6px; border: 6px solid #1c2420; box-shadow: 0 0 0 1px var(--line); white-space: nowrap; overflow: hidden; aspect-ratio: 2 / 1; }
+.oled-hdr { display: flex; justify-content: space-between; border-bottom: 1px solid #dfe9ff; padding-bottom: 2px; margin-bottom: 6px; font-size: 13px; }
+.oled-big { font-size: 26px; font-weight: 600; line-height: 1.2; margin-bottom: 4px; }
+.oled-big small { font-size: 14px; font-weight: 400; vertical-align: middle; margin-left: 4px; }
+.oled-bot { margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -132,9 +165,9 @@ html { scroll-behavior: smooth; }
 <a class="brand" href="/"><img src="images/myrtle-technologies-logo.png" width="1200" height="242" alt="Myrtle Technologies"></a>
 <header class="hero">
   <div>
-    <p class="eyebrow">Classroom electronics · Test fixture rev 0.206 · Firmware 0.89</p>
+    <p class="eyebrow">Classroom electronics · Test fixture rev 0.206 · Firmware 0.92</p>
     <h1>Uno Test Fixture</h1>
-    <p class="lede">A bench fixture that tells you, in under half a minute, whether a classroom Arduino Uno is healthy. Put the board on face down, press START, and read PASS, WARN or FAIL with a plain-language hint. A board that passes goes back with its bootloader and a Blink sketch, ready for the next student.</p>
+    <p class="lede">A bench fixture that tells you, in under half a minute, whether a classroom Arduino Uno is healthy. Put the board on face down, press START, and read the verdict (PASS, PASS with note, FAIL or DON'T USE) with the probable cause and what to do. A board that passes goes back with its bootloader and a Blink sketch, ready for the next student.</p>
     <div class="specs">
       <div><b>13</b><span>test steps per board</span></div>
       <div><b>~27 s</b><span>per run, genuine Uno</span></div>
@@ -150,9 +183,10 @@ html { scroll-behavior: smooth; }
 
 <div class="layout">
 <aside class="rail"><nav aria-label="Contents">
+  <button type="button" class="fold-all" data-open="1">Open all sections</button>
   <a href="#why">What it does and why</a>
   <a href="#results">69&nbsp;% back in service</a>
-  <a href="#new">What's new in fw 0.89</a>
+  <a href="#new">What's new in fw 0.92</a>
   <a href="#how">How it works</a>
   <a href="#run">The 13-step run</a>
   <a href="#boards">Boards it tests</a>
@@ -168,14 +202,17 @@ html { scroll-behavior: smooth; }
 <main>
 
 <section id="why">
-<h2>What it does and why</h2>
+<details class="fold" open>
+<summary><h2>What it does and why</h2><span class="fold-hint">Why classroom Unos need checking</span></summary>
 <p>Unos in a classroom get a hard life: wires pushed into the wrong header, 12 V on a 5 V pin, shorts on a breadboard, a board that "just stopped uploading". By eye a damaged Uno looks the same as a good one, and a half-working board costs a student a whole lab period. Checking every pin by hand with a meter takes far too long for a class set.</p>
 <p>The fixture checks the whole board automatically: all three ways of powering it (5V pin, barrel jack, USB), the voltage regulator, the ATmega328P chip and its 16 MHz clock, every digital and analog pin, shorts between pins, PWM, the serial pins, the four status LEDs and a real sketch upload through the USB port, the same way a student uploads from the Arduino IDE.</p>
 <p>When a board fails, the fixture says where and what that probably means. Many faults turn out to be a damaged ATmega328P, which sits in a socket on the Uno R3: swap in a spare chip, test again, and the board is back in service. The fixture also programs that new chip (bootloader and fuses) in the same run.</p>
+</details>
 </section>
 
 <section id="results">
-<h2>69&nbsp;% of "used and unknown" Arduino Unos back in service</h2>
+<details class="fold" open>
+<summary><h2>69&nbsp;% of "used and unknown" Arduino Unos back in service</h2><span class="fold-hint">16 used school boards, 11 back in service</span></summary>
 <p>In December 2026 a box of 16 used Arduino Uno boards of unknown condition, from a school engineering program, went through the Myrtle Technologies Uno Test Fixture: 16 boards checked in under 20 minutes. <b>11 boards (69&nbsp;%) passed every check</b> and went straight back into use. That's about $200 worth of boards kept in service, four of them genuine Arduino R3s. The other 5 were set aside with a specific cause for each:</p>
 <ul>
 <li>2 had a failed 5 V regulator that passed the full input voltage through</li>
@@ -183,12 +220,27 @@ html { scroll-behavior: smooth; }
 <li>2 had a faulty USB/power-jack switch-over (one never switched, one only sometimes)</li>
 </ul>
 <p>No board was thrown out on a guess, and every failure came with a reason a teacher or student can act on.</p>
+</details>
 </section>
 
 <section id="new">
-<h2>What's new in fw 0.89</h2>
-<p class="eyebrow">Released December 17, 2026 · replaces fw 0.74</p>
-<p>fw 0.89 became a release after clean runs of the reference board set on two fixtures: every good board of every make passed, and the known-bad boards failed for their known faults.</p>
+<details class="fold" open>
+<summary><h2>What's new in fw 0.92</h2><span class="fold-hint">Plain-language verdicts and probable causes</span></summary>
+<p class="eyebrow">Released December 18, 2026 · replaces fw 0.89</p>
+<p>fw 0.92 became a release after clean runs of the reference board set on three fixtures. On each one, all 16 good boards of every make passed, each board's fingerprint matched its earlier runs on that fixture, and the three known-bad boards failed for their known faults (an open pin, a faulty USB-serial chip, a dead USB chip).</p>
+<ul>
+<li><b>A verdict anyone can read.</b> WARN is gone. The display now shows one of four results: <b>PASS</b>, <b>PASS with note</b> (usable, with something worth knowing), <b>FAIL</b> (part of the board doesn't work) or <b>DON'T USE</b> (the board could damage what you connect to it). See <a href="#use">How to use it</a> (fw 0.91).</li>
+<li><b>Probable cause and what to do, on the fixture itself.</b> Every finished run is compared with a catalogue of 35 fault signatures (18 seen on real boards, 7 from the table of hints and 10 predicted). The display shows the cause and what to do in two short lines; the phone and the Serial Monitor give the full text and any other signatures that also fit (fw 0.91).</li>
+<li><b>The fixture's fault is not the board's fault.</b> <b>CHECK FIXTURE</b> (shown as FIXTURE?) and <b>NOT TESTED</b> (for example, the barrel plug not in the jack) say the run tells you nothing about the board. These runs aren't repeated and don't count as a failed board (fw 0.91).</li>
+<li><b>No questions for 16U2 boards.</b> In make <span class="mono">auto</span>, now the default on a new fixture, an Uno with a 16U2 USB chip and no make on record is tested on limits loose enough for every known 16U2 make, then classified: "Classified as clone", for example (fw 0.91).</li>
+<li><b>USB current with the jack plugged in.</b> For every 16U2 make, a USB current within ±25 mA of zero is now a note. It used to be a note only on Adeept boards. Beyond that the board fails ("jack never takes over"), or is DON'T USE when current flows back into the computer's USB port (fw 0.91).</li>
+<li><b>Phone page v0.12</b> shows the verdict word, the probable cause, the fault signature and the classified make, and colours DON'T USE red (fw 0.91).</li>
+<li><b>Board numbers</b> are whole numbers up to 999999 and show in two groups of three, "000 012", on the display, the Serial Monitor and the phone. Anything else is refused with a message (fw 0.90).</li>
+<li><b>More in the results log:</b> the verdict, the fault signature and the classified make (fw 0.91), and each pin's internal pull-up, output drop at 5 mA and ADC error (fw 0.92). The per-pin values are recorded only; nothing is judged on them yet. They help tell look-alike boards apart.</li>
+</ul>
+<p><b>Updating a fixture from fw 0.89:</b> nothing to redo. The baseline, the current corrections and the results log carry over, and a make you already set stays until you type <code>brand auto</code>. Results look different (no more WARN on the display), though the log still writes WARN for a dim-LED pass so older tools read it as before. The log gains six columns at the end; older lines get them empty. The full list of changes is in <code>CHANGELOG.md</code> and the release notes in the download.</p>
+<details class="sub">
+<summary><h3>New in fw 0.89 (December 17, 2026)</h3></summary>
 <ul>
 <li><b>Fixture self-check at every power-up.</b> With the slot empty, the fixture spends about 3 s measuring itself (its 5 V rail, its current sensors against a known 150 mA load, and its light sensors) and compares the result with its last <i>baseline</i>. Drift or a swapped module is caught before it looks like a bad Uno; a change of more than 3 % prints a NOTE. A fixture that has never had a baseline won't start a run (fw 0.82, automatic since fw 0.87).</li>
 <li><b>Currents in true milliamps.</b> The current modules read about 15 % high. Each fixture now corrects for its own modules, so every fixture shows the same, true current. Expect numbers about 13 % lower than before; the pass/fail limits were scaled the same way, so results don't change (fw 0.86).</li>
@@ -199,11 +251,13 @@ html { scroll-behavior: smooth; }
 <li><b>Uno R4 board ID check.</b> The R4's chip ID and USB serial are compared with that board number's earlier runs, with a NOTE if they differ (fw 0.78).</li>
 <li><b>Also:</b> the barrel-jack current sensor is checked in every run ("check the fixture, not the Uno"); impossible current readings stop the run with "Fixture current sensor fault. Not the Uno."; an Uno R4 WiFi with an old Wi-Fi module firmware gets a NOTE with update steps instead of a failure; a clearer "No 9 V" message at power-up.</li>
 </ul>
-<p><b>Updating a fixture from fw 0.74:</b> power it up with the slot empty the first time, so it can make its first baseline (see <a href="#setup">First-time setup</a>). Results saved by older firmware are converted to true milliamps when you print or download them. The full list of changes is in <code>CHANGELOG.md</code> and the release notes in the download.</p>
+</details>
+</details>
 </section>
 
 <section id="how">
-<h2>How it works</h2>
+<details class="fold">
+<summary><h2>How it works</h2><span class="fold-hint">ESP32-S3, 5 V buffers, block diagram</span></summary>
 <p>An <b>ESP32-S3</b> development board runs the test. It never touches the Uno directly: the ESP32 works at 3.3 V and the Uno at 5 V, so every signal passes through buffer chips, I/O expanders, multiplexers and a separate 16-bit ADC that all run at 5 V. The Uno plugs <b>face down</b> onto mirrored header pins on the fixture board, like an upside-down shield, so no loose wires are involved. Light sensors under the Uno's ON, L, TX and RX LEDs check that they light.</p>
 
 <div class="diagram" role="img" aria-label="Block diagram of the fixture: the ESP32-S3 controls a 5 V I2C bus with two pin expanders, an ADC, a DAC and two current monitors; each of the 20 Uno pins is driven through a 1 kilohm resistor and read back through an analog multiplexer; three switched power paths feed the Uno's 5V pin, barrel jack and USB port.">
@@ -306,10 +360,12 @@ html { scroll-behavior: smooth; }
   <li><b>USB path</b>: the ESP32-S3 acts as a USB host. It powers the Uno through the fixture's USB-A socket (500 mA limit), finds the Uno's USB chip, resets it the way the IDE does and uploads a sketch.</li>
   <li>Two INA219 monitors read the current on the 5 V paths and the barrel path. Any current above 150 mA, a current-limiter fault, or the Uno's 5 V rail above 5.5 V switches all power off at once.</li>
 </ul>
+</details>
 </section>
 
 <section id="run">
-<h2>The 13-step run</h2>
+<details class="fold">
+<summary><h2>The 13-step run</h2><span class="fold-hint">13 steps in about 27 s, with limits and times</span></summary>
 <p>Times measured on a genuine Uno R3 (fw 0.46 and later). Every step logs its measured values, not only pass or fail.</p>
 <div class="tbl"><table>
 <thead><tr><th class="num">#</th><th>Step</th><th>What the fixture does</th><th>Passes when</th><th class="num">Time</th></tr></thead>
@@ -339,17 +395,19 @@ html { scroll-behavior: smooth; }
 <li><b>SparkFun RedBoard Qwiic</b>: its USB chip drives D0, so steps 6-12 talk to the test program over USB instead of D0/D1, and step 11 is skipped.</li>
 </ul>
 <p>A safety stop (over 150 mA, more on an R4 WiFi; a current-limiter fault, the Uno's 5 V above 5.5 V, any pin above 5.3 V, or START pressed) switches every power path off before anything else. Otherwise the run keeps going so the result lists every problem, skipping only steps that can't work without an earlier one. A board that fails is run again by itself, up to 5 times, to tell a permanent fault from an intermittent one.</p>
+</details>
 </section>
 
 <section id="boards">
-<h2>Boards it tests</h2>
+<details class="fold">
+<summary><h2>Boards it tests</h2><span class="fold-hint">Genuine, clones, SMD, Uno R4, RedBoard</span></summary>
 <p>The operator picks the board's <b>make</b> (or sets <span class="mono">auto</span>, see below), because LED brightness and current draw differ between makers, and boards with the same USB chip report the same USB ID. Each make has its own limits, learned from known-good boards (LED minimums about a third to a half of the dimmest good board, current maximums about 1.5× the highest).</p>
 <div class="tbl"><table>
-<thead><tr><th>Make</th><th>Boards</th><th>Status on fw 0.89</th></tr></thead>
+<thead><tr><th>Make</th><th>Boards</th><th>Status on fw 0.92</th></tr></thead>
 <tbody>
 <tr><td class="mono">genuine</td><td>Arduino Uno R3, including the SMD edition</td><td><span class="pill p-done">full test</span> limits learned from 6 boards</td></tr>
 <tr><td class="mono">old</td><td>Older genuine R3s with dimmer LEDs</td><td><span class="pill p-done">full test</span> limits from 2 boards</td></tr>
-<tr><td class="mono">adeept</td><td>Adeept Uno R3</td><td><span class="pill p-done">full test</span> limits from 7 boards. Its USB-to-jack switch-over is a note, not a failure (its comparator keeps USB connected)</td></tr>
+<tr><td class="mono">adeept</td><td>Adeept Uno R3</td><td><span class="pill p-done">full test</span> limits from 7 boards. Its comparator keeps USB connected when the jack is plugged in: a note, not a failure, while the USB current stays within ±25 mA</td></tr>
 <tr><td class="mono">clone</td><td>Unbranded R3 clones with the 16U2 USB chip</td><td><span class="pill p-done">full test</span> limits from 9 boards</td></tr>
 <tr><td class="mono">smd</td><td>Uno-shaped boards with a soldered ATmega328P or 328PB and a CH340 or FTDI USB chip, such as the Elegoo UNO R3 SMD and several no-name clones</td><td><span class="pill p-done">full test</span> since fw 0.80. Limits from 8 boards of 4 designs (provisional). The fixture finds the board's LED layout by itself</td></tr>
 <tr><td class="mono">r4</td><td>Arduino Uno R4 Minima</td><td><span class="pill p-done">full test</span> adapted to the RA4M1: no ICSP, so the fixture loads its own test program over USB. Board ID check. Limits from 1 board</td></tr>
@@ -358,12 +416,14 @@ html { scroll-behavior: smooth; }
 <tr><td class="mono">redboard</td><td>SparkFun RedBoard Qwiic</td><td><span class="pill p-design">record only</span> runs over its CH340 USB link; the one make whose limits are still being learned</td></tr>
 </tbody></table></div>
 <p>"Record only" means the readings are shown and logged but never fail the board until enough known-good boards have been measured.</p>
-<p><b>Make auto</b> (since fw 0.69): the fixture finds the make before each run. The Uno R4 WiFi and Minima, the RedBoard and SMD boards are recognised by their USB chip (16U2, CH340 or FTDI), current and pull-ups. Boards with a 328P and a 16U2 all look the same to the fixture, so for those it takes the make from the board's earlier runs in the results log, or asks on the display.</p>
+<p><b>Make auto</b> (since fw 0.69; the default on a new fixture since fw 0.91): the fixture finds the make before each run. The Uno R4 WiFi and Minima, the RedBoard and SMD boards are recognised by their USB chip (16U2, CH340 or FTDI), current and pull-ups. Boards with a 328P and a 16U2 all look the same to the fixture, so for those it takes the make from the board's earlier runs in the results log. A 16U2 board with no make on record doesn't wait for a question any more: it is tested on limits loose enough for every 16U2 make, logged as <span class="mono">16u2</span>, and given a likely make after the run ("Classified as clone"). Treat that as a hint. These runs never feed the learned limits.</p>
 <p>If a board with a CH340 or FTDI USB chip is run under a 16U2 make, the result is <b>Wrong make</b> instead of a misleading FAIL. It isn't re-tested and is kept out of the learned limits.</p>
+</details>
 </section>
 
 <section id="pinout">
-<h2>Wiring and pinout</h2>
+<details class="fold">
+<summary><h2>Wiring and pinout</h2><span class="fold-hint">GPIO, I2C addresses, pin channels, test pads</span></summary>
 <p>Everything is on one 4-layer board, 110.3 × 132.9 mm. The small parts come assembled from the board house; the ESP32-S3 DevKit, OLED and five measurement modules plug into sockets.</p>
 
 <h3>ESP32-S3 GPIO</h3>
@@ -430,10 +490,12 @@ html { scroll-behavior: smooth; }
 
 <h3>Test pads</h3>
 <p>Ten labelled pads between the DevKit and the Uno, top to bottom: <span class="mono">GND, 5V, 3V3, UNO 5V, BARREL, 9V, VBUS, GND, MEAS</span> (multiplexer output) and <span class="mono">PINCHG</span>.</p>
+</details>
 </section>
 
 <section id="use">
-<h2>How to use it</h2>
+<details class="fold" open>
+<summary><h2>How to use it</h2><span class="fold-hint">Safety rules, verdicts, phone dashboard, setup, commands</span></summary>
 
 <div class="callout" role="note">
 <h3>Safety rules</h3>
@@ -450,23 +512,39 @@ html { scroll-behavior: smooth; }
 <h3>Testing a board</h3>
 <ol class="steps">
 <li>Power the fixture with the Uno slot empty. After the power-up check (all seven I2C chips, adapter voltage, fixture 5 V, barrel voltage steps, DAC/ADC loop) it measures itself for about 3 s (the baseline), then the display shows READY, the make and the counts. If a board is already on it at power-up, it skips the baseline and keeps the last one.</li>
-<li>Choose the make (or <span class="mono">auto</span>): hold START for 2 s, press to step through the makes, hold 2 s to save. Or pick it on the phone.</li>
+<li>Leave the make on <span class="mono">auto</span> (the default), or choose one: hold START for 2 s, press to step through the makes, hold 2 s to save. Or pick it on the phone.</li>
 <li>Press the Uno face down onto the pins. Plug its USB cable into the USB TO ARDUINO socket and the barrel cable into its jack.</li>
 <li>Press START. The run starts when you let go and takes about 27 seconds (about 20 s for an Uno R4).</li>
-<li>Read the result on the display, the LEDs and the buzzer. Leave a failed board in place until the final answer appears, because the fixture re-tests it by itself.</li>
+<li>Read the result on the display, the LEDs and the buzzer: the verdict, the probable cause and what to do. Leave a failed board in place until the final answer appears, because the fixture re-tests it by itself.</li>
 </ol>
 
+<div class="verdict-wrap">
 <div class="verdicts">
-  <div class="verdict v-pass"><b>PASS</b><p>Green LED, one beep. Every check is within the make's limits. The board keeps Blink and prints "Uno tested OK" at 9600 baud.</p></div>
-  <div class="verdict v-warn"><b>WARN</b><p>Green and red, two beeps. Everything electrical passed, but an LED is dimmer than that make's boards. Usually the wrong make is set.</p></div>
-  <div class="verdict v-fail"><b>FAIL</b><p>Red, three beeps. A check failed. The display names it, says what it probably means and suggests a fix, such as "swap the 328P".</p></div>
+  <div class="verdict v-pass"><b>PASS</b><p>Green LED, one beep. Every check is within the limits. The board keeps Blink and prints "Uno tested OK" at 9600 baud.</p></div>
+  <div class="verdict v-note"><b>PASS with note</b><p>Green LED, two beeps. Usable as it is, with something worth knowing: a dim LED, or a USB/jack switch-over quirk.</p></div>
+  <div class="verdict v-fail"><b>FAIL</b><p>Red LED, three beeps. Part of the board doesn't work, such as one stuck pin ("Avoid D7 / swap 328P") or a weak 5 V regulator.</p></div>
+  <div class="verdict v-dont"><b>DON'T USE</b><p>Red LED blinking. The board could damage what you connect to it: a 5 V short, 3.3 V near 5 V, a regulator passing the input straight through, or current flowing back into the computer's USB port.</p></div>
 </div>
-<p>After retries a failure is reported as permanent (FAIL), intermittent (FAIL, intermittent: not fit for students) or a one-off (PASS *). UNO LIVE means the Uno already had power from somewhere else, so nothing was switched on.</p>
+<figure class="oled-fig">
+  <div class="oled" role="img" aria-label="Illustration of the fixture's display after a failed run: header with the run and board number and the run time; the word FAIL in large letters with 1 problem beside it; the lines D3 not connected and Check joint/trace; and at the bottom Details: phone page.">
+    <div class="oled-hdr"><span>#57 Bd 000 012</span><span>0:27</span></div>
+    <div class="oled-big">FAIL <small>1 problem</small></div>
+    <div>D3 not connected</div>
+    <div>Check joint/trace</div>
+    <div class="oled-bot">Details: phone page</div>
+  </div>
+  <figcaption>The result screen since fw 0.91 (illustration): the verdict, the probable cause, what to do, and where to find the details.</figcaption>
+</figure>
+</div>
+<p>Under the verdict the display shows the probable cause and what to do in two short lines. The bottom line says "Classified: clone" (for example) when a 16U2 board of unknown make was classified, otherwise "Details: phone page". A failed run that matches no known fault signature shows the problems and a hint, as before.</p>
+<p><b>CHECK FIXTURE</b> (shown as FIXTURE?) and <b>NOT TESTED</b> (red LED blinking) mean the fixture or the setup is at fault, not the board: a current sensor reading off, all four light sensors dark, the USB cable or barrel plug not in, or the board not seated. Fix that and run the board again; nothing is counted against the board.</p>
+<p>A failed board is re-tested by itself, and the final answer says whether the fault is permanent (FAIL, or "DON'T USE, confirmed"), intermittent (FAIL, intermittent: not fit for students) or a one-off (PASS *). UNO LIVE means the Uno already had power from somewhere else, so nothing was switched on.</p>
 
 <h3>Phone dashboard</h3>
-<p>Each fixture opens its own Wi-Fi network (<span class="mono">UnoTester-N</span>); no internet or app is needed. Scan the QR code on the display, join, and the dashboard opens at <span class="mono">http://4.3.2.1</span>. It shows the live step, the Uno's current as a chart, the verdict with what each problem probably means, full run details with every measured value, the last 20 runs and a CSV download of the whole log. Several phones can watch; one controls Start, Stop and Re-run.</p>
+<p>Each fixture opens its own Wi-Fi network (<span class="mono">UnoTester-N</span>); no internet or app is needed. Scan the QR code on the display, join, and the dashboard opens at <span class="mono">http://4.3.2.1</span>. During a run it shows the live step, a progress bar and the Uno's current as a chart. After the run it shows the same verdict as the display (DON'T USE in red), with <b>Probable cause</b>, <b>What it means</b>, <b>What to do</b>, the fault signature and any others that also fit, and <b>Classified as</b> for a 16U2 board of unknown make. Below that: every problem measured against its limit with a suggested fix, full run details with every measured value, the last 20 runs and a CSV download of the whole log. Board numbers show as "000 012". Several phones can watch; one controls Start, Stop and Re-run.</p>
 
-<h3>Save, restore and look-only</h3>
+<details class="sub">
+<summary><h3>Save, restore and look-only</h3></summary>
 <p>Since fw 0.70 the fixture can keep a board exactly as it came, for competition boards or to debug a student's program without its source. You get machine code, not the .ino.</p>
 <ul>
 <li><b>Save:</b> <code>save</code> (or the phone) reads the board's program without writing anything: all of flash, EEPROM, fuses and lock bits over ICSP on 328P boards, and the sketch area over USB on an Uno R4 Minima. The phone offers it as .hex (or .bin for the R4) to upload elsewhere or disassemble. An Uno R4 WiFi can't be saved: its bootloader has no read command.</li>
@@ -474,7 +552,10 @@ html { scroll-behavior: smooth; }
 <li><b>Run modes:</b> <code>mode normal</code> runs the full test and leaves Blink. <code>mode restore</code> saves the program, runs the full test, then puts the program back and checks it. <code>mode look</code> writes nothing and checks power, jack, low-voltage sweep, chip ID, USB and bootloader only; results read PASS-LOOK, WARN-LOOK or FAIL-LOOK and are never re-run automatically.</li>
 </ul>
 
-<h3 id="setup">First-time setup</h3>
+</details>
+
+<details class="sub" id="setup">
+<summary><h3>First-time setup</h3></summary>
 <ol class="steps">
 <li>Install the Arduino IDE 2.x and the <b>esp32 by Espressif Systems</b> board package, version 3.3.x. No other libraries are needed.</li>
 <li>Connect the DevKit's COM port to the PC. Tools menu, in the menu's own order: Board <b>ESP32S3 Dev Module</b>; Port: the DevKit's COM port; USB CDC On Boot Disabled; CPU Frequency 240MHz (WiFi); Core Debug Level None; USB DFU On Boot Disabled; Erase All Flash Before Sketch Upload Disabled (Enabled wipes the results log); Events Run On Core 1; Flash Mode QIO 80MHz; Flash Size 4MB (32Mb); JTAG Adapter Disabled; Arduino Runs On Core 1; USB Firmware MSC On Boot Disabled; Partition Scheme <b>Custom</b> (uses <code>partitions.csv</code>); PSRAM Disabled; Upload Mode UART0 / Hardware CDC; Upload Speed 921600; USB Mode Hardware CDC and JTAG; Zigbee Mode Disabled.</li>
@@ -485,11 +566,14 @@ html { scroll-behavior: smooth; }
 <li>Run a few known-good boards with <code>verbose on</code>, then one known-bad board, to confirm it fails where it should.</li>
 </ol>
 
-<h3>Serial Monitor commands</h3>
+</details>
+
+<details class="sub">
+<summary><h3>Serial Monitor commands</h3></summary>
 <div class="cmds">
 <dl>
 <dt>start / stop</dt><dd>Start a run, or stop and switch everything off</dd>
-<dt>id 17 · id 9 smd</dt><dd>Board number from its sticker, optionally with the make</dd>
+<dt>id 17 · id 9 smd · id -</dt><dd>Board number from its sticker (1 to 6 digits), optionally with the make; <code>id -</code> clears it</dd>
 <dt>brand genuine</dt><dd>Set the make: genuine, adeept, clone, old, r4, r4wifi, smd, redboard, other, or auto</dd>
 <dt>verbose on|off</dt><dd>Print every single reading</dd>
 <dt>selftest · check · sensors</dt><dd>Fixture self-test, power-up check, light-sensor test</dd>
@@ -513,29 +597,39 @@ html { scroll-behavior: smooth; }
 <dt>r4net</dt><dd>Uno R4 WiFi: Wi-Fi join, data both ways, power while sending</dd>
 <dt>matrix</dt><dd>Uno R4 WiFi: LED matrix check on its own</dd>
 <dt>idcheck</dt><dd>Uno R4: compare chip ID and USB serial with the board's earlier runs</dd>
+<dt>details · detail 57 · space</dt><dd>Saved run detail files (see Known limitations: none are kept yet on fw 0.92)</dd>
 </dl>
 </div>
+</details>
+</details>
 </section>
 
 <section id="status">
-<h2>Current status</h2>
-<p class="eyebrow">As of December 17, 2026</p>
+<details class="fold">
+<summary><h2>Current status</h2><span class="fold-hint">Five fixtures, firmware 0.92</span></summary>
+<p class="eyebrow">As of December 18, 2026</p>
 <ul class="status-list">
 <li><span><span class="pill p-done">built</span></span><div><b>Five fixtures on board rev 0.206</b><p>Boards arrived November 12, 2026. On December 7 four fixtures ran the same set of reference boards, good and known-bad, and agreed closely enough to share one set of learned limits, with no per-fixture offsets. The fifth was validated earlier.</p></div></li>
-<li><span><span class="pill p-done">current</span></span><div><b>Firmware 0.89</b><p>Released December 17, 2026, after clean reference-set runs on two fixtures: every good board of every make passed on both, and the known-bad boards failed for their known faults. Learned limits for every make except the SparkFun RedBoard Qwiic. See <a href="#new">What's new</a>.</p></div></li>
+<li><span><span class="pill p-done">current</span></span><div><b>Firmware 0.92</b><p>Released December 18, 2026, after clean reference-set runs on three fixtures: all 16 good boards of every make passed on each, and the known-bad boards failed for their known faults. Learned limits for every make except the SparkFun RedBoard Qwiic. See <a href="#new">What's new</a>.</p></div></li>
 <li><span><span class="pill p-done">tested</span></span><div><b>More board designs</b><p>On December 6 nine new boards (a genuine Uno R3 SMD edition, Elegoo DIP and SMD boards, and four no-name SMD clones) all passed.</p></div></li>
 </ul>
+</details>
 </section>
 
 <section id="limits">
-<h2>Known limitations</h2>
-<p>On board rev 0.206 with fw 0.89:</p>
+<details class="fold">
+<summary><h2>Known limitations</h2><span class="fold-hint">What rev 0.206 and fw 0.92 don't cover yet</span></summary>
+<p>On board rev 0.206 with fw 0.92:</p>
 <ul>
 <li><b>No 3.3 V board guard.</b> IOREF isn't sensed, so a 3.3 V board in the Uno shape would be driven at 5 V. The safety rule above covers it until the next board revision.</li>
 <li><b>Not tested:</b> the VIN header pin (the fixture's VIN pin isn't connected), USB together with an external 5 V on the 5V pin, AREF, the reset button, the USB chip's own ICSP header and firmware, and SPI and I2C at speed (those pins are tested as plain I/O).</li>
 <li><b>Regulator behaviour above the adapter's own voltage</b> isn't tested, and intermittent or heat-related faults can slip through a single run.</li>
 <li><b>SMD boards with the LEDs in one column</b> have their L and TX LEDs where the R3 has none, so rev 0.206 has no sensor under them and the L LED step is skipped. Elegoo-style SMD boards with the R3 layout get all four LEDs checked. One-column boards also never hand power over from USB to the jack; that is shown as a note, not a failure.</li>
-<li><b>Adeept boards</b> keep USB connected when the jack is plugged in. That is a note, not a failure.</li>
+<li><b>Adeept-type boards</b> keep USB connected when the jack is plugged in. Within ±25 mA of USB current that is a note, not a failure, for every 16U2 make.</li>
+<li><b>"Classified as" is a hint.</b> The classification of 16U2 boards of unknown make was learned from two fixtures' reference runs (33 of 37 right; 3 of 3 on a third fixture).</li>
+<li><b>Run detail files aren't kept yet.</b> The commands and the phone's "Saved run details" card are in fw 0.92, but the fixture doesn't have enough free memory during a run to keep the text, so it prints "Run detail: not kept". The run, its result and the results log aren't affected.</li>
+<li><b>Board fingerprints are kept per fixture.</b> A board run on a new fixture starts there as "first". A board's clock can drift a little, so a fingerprint note on a board nobody touched is worth a re-run before you conclude anything.</li>
+<li><b>A switch-over that only sometimes fails</b> can't be recognised inside one run; the automatic re-run reports it as intermittent.</li>
 <li><b>Boards with a CH340 or FTDI USB chip</b> are only supported as make smd or redboard. The USB ID can't tell genuine from clone 16U2 boards, so for those the operator picks the make or make auto uses the board's earlier runs.</li>
 <li><b>SparkFun RedBoard Qwiic is record only.</b> Its readings are shown and logged but don't fail it yet.</li>
 <li><b>Limits from few boards.</b> The SMD limits come from one fixture's runs of eight boards of four designs, so they are provisional. The Uno R4 Minima and R4 WiFi limits come from one board each.</li>
@@ -547,25 +641,29 @@ html { scroll-behavior: smooth; }
 <li><b>Arduino Nano, Mega, Due and 3.3 V boards</b> aren't supported. Runtime tests of a student's own sketch are possible with this hardware but not written in the firmware.</li>
 <li>Rev 0.206 boards need a small patch: a 1 kΩ resistor stacked on R65 so the 5 V crowbar doesn't fire at power-on. The next revision has the corrected value.</li>
 </ul>
+</details>
 </section>
 
 <section id="code">
-<h2>Code and downloads</h2>
+<details class="fold" open>
+<summary><h2>Code and downloads</h2><span class="fold-hint">Firmware fw 0.92 download</span></summary>
 <p>The firmware is written for this fixture and runs in the Arduino IDE with only the Espressif ESP32 core. It uses no third-party Arduino libraries; the phone dashboard is its own small web page (no GPL dashboard library).</p>
 <div class="dl">
-<b>Firmware fw 0.89</b>, released December 17, 2026
-<p><a href="downloads/uno-tester-firmware-fw0.89.zip">uno-tester-firmware-fw0.89.zip</a> (about 730 KB)</p>
+<b>Firmware fw 0.92</b>, released December 18, 2026
+<p><a href="downloads/uno-tester-firmware-fw0.92.zip">uno-tester-firmware-fw0.92.zip</a> (about 790 KB)</p>
 
 <ul>
 <li><code>UnoTester/</code>: the ESP32-S3 sketch</li>
 <li><code>UnoAgent/</code>: the test program (0.03) written into the Uno's chip in step 5</li>
 <li><code>UnoFinal/</code>: the Blink sketch every passing Uno keeps</li>
 <li><code>R4Agent/</code>: the test program (0.06) for the Uno R4 Minima and R4 WiFi, with both compiled images</li>
+<li><code>signatures/</code>: the fault signature catalogue (v0.03) and the script that generates it</li>
 <li><code>tools/</code>: Python scripts that regenerate the pin map, chip images, dashboard page and hint texts</li>
-<li><code>README.md</code>, <code>CHANGELOG.md</code>, <code>LICENSE.md</code>, <code>NOTICE.md</code>, the table of hints (v0.03) and the fw 0.89 release notes</li>
+<li><code>README.md</code>, <code>CHANGELOG.md</code>, <code>LICENSE.md</code>, <code>NOTICE.md</code>, the table of hints (v0.03) and the fw 0.92 release notes</li>
 </ul>
 </div>
 <p>The firmware is published so you can read and inspect it. It is licensed CC BY-NC-ND 4.0, like the rest of this page (see below).</p>
+</details>
 </section>
 
 <!-- Photo gallery v0.02 (2026-12-10) for the Uno Test Fixture page. Square thumbnail grid + click-to-enlarge viewer.
@@ -573,7 +671,8 @@ html { scroll-behavior: smooth; }
      Self-contained: section + styles + script; images in images/gallery/. Class names start with gal- so they don't clash with the site.
      (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
 <section id="photos" class="gal">
-<h2>Photos</h2>
+<details class="fold" open>
+<summary><h2>Photos</h2><span class="fold-hint">The fixture kit</span></summary>
 <p>Each fixture kit packs into a padded hard case: the fixture on top in its own foam cut-out, the 9 V adapter and USB cables in pockets underneath, and a how-to label on the bottom of the case. Click or tap a picture to see it larger.</p>
 <p><b>Cables:</b> the kit has a 9 V 2 A adapter (5.5 × 2.1 mm, centre-positive) and a USB-A to USB-B cable for the Uno R3 and most clones. Other boards need their own cable: USB-A to USB-C for the Uno R4 Minima and R4 WiFi, and USB-A to micro-B for the SparkFun RedBoard Qwiic (not yet in the kits).</p>
 <ul class="gal-grid">
@@ -584,6 +683,8 @@ html { scroll-behavior: smooth; }
   <li><a href="images/gallery/fixture-kit-case-bottom-how-to-label-v0.01-large.jpg" data-w="2000" data-h="1635"><img src="images/gallery/fixture-kit-case-bottom-how-to-label-v0.01-thumb.jpg" width="640" height="640" loading="lazy" alt="Bottom of the case with a printed how-to-use label and a QR code to this page."></a><span class="gal-cap">How-to label on the case, with a QR code to this page.</span></li>
   <li><a href="images/gallery/fixture-rev0.206-modules-no-uno-render-v0.01-large.jpg" data-w="2000" data-h="1750"><img src="images/gallery/fixture-rev0.206-modules-no-uno-render-v0.01-thumb.jpg" width="640" height="640" loading="lazy" alt="3D render of the fixture board rev 0.206 with the ESP32-S3 DevKit, display and all measurement modules fitted, and no Uno plugged in."></a><span class="gal-cap">The fixture with every module fitted, no Uno (render).</span></li>
 </ul>
+
+</details>
 
 <dialog class="gal-view" aria-label="Photo viewer">
   <figure>
@@ -660,7 +761,8 @@ html { scroll-behavior: smooth; }
 </section>
 
 <section id="licence">
-<h2>Licence and credit</h2>
+<details class="fold">
+<summary><h2>Licence and credit</h2><span class="fold-hint">CC BY-NC-ND 4.0 and how to credit</span></summary>
 <p>The text, diagrams, pictures, specifications and firmware source on this page and in the download package are © 2026 Myrtle Technologies and licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)</a>, except for the third-party pieces listed below.</p>
 <div class="tbl"><table>
 <thead><tr><th>You may</th><th>You may not</th></tr></thead>
@@ -673,13 +775,42 @@ html { scroll-behavior: smooth; }
 <p><b>Other trademarks:</b> Arduino and Uno are trademarks of Arduino SA. ESP32 is a trademark of Espressif Systems. This project is not affiliated with or endorsed by either company.</p>
 <p><b>Third-party pieces keep their own licences:</b> the 5×7 font from Adafruit GFX (BSD licence, notice kept in <code>font5x7.h</code>); the QR encoder, which follows Project Nayuki's QR Code generator (MIT licence); and the standard Optiboot bootloader image from the Arduino AVR core (GPL v2, source at github.com/Optiboot/optiboot). The fixture stores that image as data and writes it onto each Uno. It is the same bootloader that a Uno ships with.</p>
 <p>For any other use, including commercial use, ask for permission through myrtletech.com.</p>
+</details>
 </section>
 
 <footer>
-Uno Test Fixture summary v0.12 · December 17, 2026 · board rev 0.206 · firmware fw 0.89<br>© 2026 Myrtle Technologies · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a> · Name and logo not licensed
+Uno Test Fixture summary v0.13 · December 18, 2026 · board rev 0.206 · firmware fw 0.92<br>© 2026 Myrtle Technologies · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a> · Name and logo not licensed
 </footer>
 </main>
 </div>
 </div>
+<script>
+/* v0.13: folding sections. A link to #section (contents rail, links in the text, a shared URL) opens that section
+   and any fold around it; printing opens everything. Without JavaScript every heading still opens on click. */
+(function () {
+  function openTo(id) {
+    var el = id && document.getElementById(id); if (!el) return;
+    for (var n = el; n; n = n.parentElement) if (n.tagName === 'DETAILS') n.open = true;
+    var f = el.querySelector(':scope > details'); if (f) f.open = true;
+  }
+  function fromHash() { openTo(decodeURIComponent(location.hash.slice(1))); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openTo(a.getAttribute('href').slice(1));
+  });
+  window.addEventListener('hashchange', fromHash);
+  if (location.hash) { fromHash(); var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  var all = document.querySelectorAll('details.fold, details.sub'), was = [];
+  window.addEventListener('beforeprint', function () { was = []; all.forEach(function (d) { was.push(d.open); d.open = true; }); });
+  window.addEventListener('afterprint', function () { all.forEach(function (d, k) { if (k < was.length) d.open = was[k]; }); });
+  var b = document.querySelector('.fold-all');
+  if (b) b.addEventListener('click', function () {
+    var open = b.dataset.open === '1';
+    document.querySelectorAll('details.fold').forEach(function (d) { d.open = open; });
+    b.dataset.open = open ? '0' : '1';
+    b.textContent = open ? 'Close all sections' : 'Open all sections';
+  });
+})();
+</script>
 </body>
 </html>
