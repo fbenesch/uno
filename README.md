@@ -1,4 +1,4 @@
-# Uno Test Fixture: website package v0.14
+# Uno Test Fixture: website package v0.15
 
 2026-12-21. Board rev 0.206, firmware fw 0.101.
 
@@ -9,6 +9,7 @@
 - `phone-gallery-snippet-v0.02.html` (package only, not on the live site): "The phone page" section on its own (HTML + CSS + JS), as delivered with the screens; index.html carries it inside a folding section.
 - `downloads/uno-tester-firmware-fw0.101.zip`: firmware fw 0.101 (2026-12-20, phone page v0.17), with personal names taken out of comments, docs, the phone page's source comments (webpage.h regenerated with tools/make_webpage.py) and one fault-catalogue evidence note (Author: Myrtle Technologies; no code changes). The fw 0.101 drop had no UnoAgent/ or UnoFinal/ folders, which its README lists; they are added unchanged from the fw 0.92 zip (UnoAgent 0.03, UnoFinal 0.01, unchanged since). Contents: UnoTester, UnoAgent 0.03, UnoFinal, R4Agent 0.06 with both compiled images, signatures/ (fault signature catalogue v0.03), tools, README, CHANGELOG, LICENSE, NOTICE, interpretation table v0.03. No release notes for fw 0.101 yet.
 
+v0.15 (2026-12-21): The phone page: the 12 screens in four groups, each with a heading and one line (A usual test, Test results, Saving and restoring sketches, History and fixture info), two screens per row on wide screens (was three), one per row on screens 640 px wide and below (was two).
 v0.14 (2026-12-21): firmware fw 0.101 (2026-12-20) replaces fw 0.92, from the fw 0.93-0.101 CHANGELOG and README: What's new (fw 0.92 list kept underneath, folded), phone dashboard (Copy, Search words, save from the result card, wrong board type refused), save/restore, commands, status, known limitations (run detail files are kept now), download. New section "The phone page" after Photos: 12 screens of the phone page v0.17 (phone gallery v0.02), linked from the contents list and the phone dashboard text.
 v0.13 (2026-12-18): firmware fw 0.92 (released 2026-12-18) replaces fw 0.89, from the fw 0.92 release notes v0.02 and README: What's new (fw 0.89 list kept underneath, folded), the four results PASS / PASS with note / FAIL / DON'T USE plus CHECK FIXTURE and NOT TESTED, an illustration of the new result screen, phone dashboard text, make auto (16U2 boards classified after the run), commands, status, known limitations, download. Every section now folds open and shut by its heading; links to a section open it, printing opens all, and the contents rail has "Open all sections".
 v0.12 (2026-12-17): "Other boards" note under the 13-step table: how SMD, Uno R4 and RedBoard runs differ from the genuine R3 run, and the R4 WiFi's higher current cutoffs (from the fw 0.89 README).

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Uno Test Fixture website page v0.14, 2026-12-21. Board rev 0.206, firmware fw 0.101. v0.14: firmware fw 0.101 (2026-12-20, phone page v0.17) replaces fw 0.92, from the fw 0.93-0.101 CHANGELOG and README: What's new (fw 0.92 list kept underneath, folded), phone dashboard text (Copy, Search words, save from the result card, wrong board type refused), commands, status, known limitations, download; new section "The phone page" after Photos with 12 screens of the phone page (phone gallery v0.02), linked from the contents and the phone dashboard text. v0.13: firmware fw 0.92 (released 2026-12-18) replaces fw 0.89, from the fw 0.92 release notes v0.02 and README: What's new, the four results (PASS, PASS with note, FAIL, DON'T USE; CHECK FIXTURE and NOT TESTED) with an illustration of the new result screen, phone dashboard, make auto (16U2 boards classified after the run), commands, status, known limitations, download; every section now folds open and shut (click its heading), with a few open by default. v0.12: "Other boards" note under the 13-step table (SMD, R4 and RedBoard differences, R4 WiFi current cutoffs), from the fw 0.89 README. v0.11: firmware download replaced by the fw 0.89 zip with personal names taken out (Author: Myrtle Technologies); page text unchanged. v0.10: results section wording: "of unknown condition" moved up; about $200 worth of boards kept in service, four of them genuine R3s. v0.09: results section wording: "16 boards checked in under 20 minutes" (was "about 30 seconds" per board). v0.08: new section "69 % of used and unknown Unos back in service" (a box of 16 used school Unos, December 2026). v0.07: firmware fw 0.89 (released 2026-12-17) from capabilities fact sheet v0.04 and release notes v0.02: What's new section, boards table (smd and other now full test; only redboard record only), make auto with FTDI and "Wrong make", new Serial Monitor commands, empty-slot first power-up and baseline in first-time setup, R4 and look-only run times, kit cables, current status of 2026-12-17, known limitations, download fw 0.89. v0.06: gallery v0.02, last photo = render with all modules fitted and no Uno (was the bare board). v0.05: Photos section (square thumbnail grid + click-to-enlarge viewer) with the fixture kit promo photos. v0.04: firmware fw 0.74 (Uno R4 WiFi, make auto, save/restore/look-only), Myrtle Technologies logo in the package. v0.03: CC BY-NC-ND 4.0 licence and trademark notice. v0.02: "In progress" section removed. (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
+<!-- Uno Test Fixture website page v0.15, 2026-12-21. Board rev 0.206, firmware fw 0.101. v0.15: The phone page: screens in four groups with a heading and one line each (A usual test, Test results, Saving and restoring sketches, History and fixture info), two screens per row on wide screens (was three, which left single screens on a row), one per row at 640 px and below (was two). v0.14: firmware fw 0.101 (2026-12-20, phone page v0.17) replaces fw 0.92, from the fw 0.93-0.101 CHANGELOG and README: What's new (fw 0.92 list kept underneath, folded), phone dashboard text (Copy, Search words, save from the result card, wrong board type refused), commands, status, known limitations, download; new section "The phone page" after Photos with 12 screens of the phone page (phone gallery v0.02), linked from the contents and the phone dashboard text. v0.13: firmware fw 0.92 (released 2026-12-18) replaces fw 0.89, from the fw 0.92 release notes v0.02 and README: What's new, the four results (PASS, PASS with note, FAIL, DON'T USE; CHECK FIXTURE and NOT TESTED) with an illustration of the new result screen, phone dashboard, make auto (16U2 boards classified after the run), commands, status, known limitations, download; every section now folds open and shut (click its heading), with a few open by default. v0.12: "Other boards" note under the 13-step table (SMD, R4 and RedBoard differences, R4 WiFi current cutoffs), from the fw 0.89 README. v0.11: firmware download replaced by the fw 0.89 zip with personal names taken out (Author: Myrtle Technologies); page text unchanged. v0.10: results section wording: "of unknown condition" moved up; about $200 worth of boards kept in service, four of them genuine R3s. v0.09: results section wording: "16 boards checked in under 20 minutes" (was "about 30 seconds" per board). v0.08: new section "69 % of used and unknown Unos back in service" (a box of 16 used school Unos, December 2026). v0.07: firmware fw 0.89 (released 2026-12-17) from capabilities fact sheet v0.04 and release notes v0.02: What's new section, boards table (smd and other now full test; only redboard record only), make auto with FTDI and "Wrong make", new Serial Monitor commands, empty-slot first power-up and baseline in first-time setup, R4 and look-only run times, kit cables, current status of 2026-12-17, known limitations, download fw 0.89. v0.06: gallery v0.02, last photo = render with all modules fitted and no Uno (was the bare board). v0.05: Photos section (square thumbnail grid + click-to-enlarge viewer) with the fixture kit promo photos. v0.04: firmware fw 0.74 (Uno R4 WiFi, make auto, save/restore/look-only), Myrtle Technologies logo in the package. v0.03: CC BY-NC-ND 4.0 licence and trademark notice. v0.02: "In progress" section removed. (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: one reading column with a sticky contents rail on wide screens; tables scroll inside their own frames.
-   Palette from the bench: board-green solder mask, copper pads, silkscreen white, FR-4 tan. Page version v0.14. */
+   Palette from the bench: board-green solder mask, copper pads, silkscreen white, FR-4 tan. Page version v0.15. */
 :root {
   --bg: #f7f8f5;
   --panel: #eef1ea;
@@ -775,7 +775,7 @@ html { scroll-behavior: smooth; }
 </script>
 </section>
 
-<!-- Phone page gallery v0.02 (2026-12-21): 12 screens of the fixture's phone page (page v0.17, fw 0.101, screens v0.02),
+<!-- Phone page gallery v0.02 (2026-12-21), grouped under headings in page v0.15: 12 screens of the fixture's phone page (page v0.17, fw 0.101, screens v0.02),
      from phone-gallery-snippet-v0.02.html. Same tiles and viewer as the Photos gallery; its own viewer and script, bound
      only to #phone-screens. Only the rules the Photos section doesn't already set are repeated here.
      (c) 2026 Myrtle Technologies, CC BY-NC-ND 4.0. -->
@@ -785,17 +785,31 @@ html { scroll-behavior: smooth; }
 <p>Each fixture runs its own small Wi-Fi network. Join it with a phone and the fixture's page opens: start a test, watch it run,
 read the result in plain words and download the logs. No app and no internet needed. The display on the fixture shows the
 network name, its code and a QR code to join. Click or tap a picture to see it larger.</p>
+<h3 class="gal-group">A usual test</h3>
+<p class="gal-lead">Type the board number if it has one, tap Start test and follow the run live.</p>
 <ul class="gal-grid">
   <li><a href="images/gallery/phone-01-ready-v0.02-large.jpg" data-w="998" data-h="2000"><img src="images/gallery/phone-01-ready-v0.02-thumb.jpg" width="640" height="640" loading="lazy" alt="Phone page, ready screen: board number field, make set to auto, run mode Normal and a blue Start test button."></a><span class="gal-cap">Ready for the next board: type its number if it has one, leave the make on auto, tap Start test.</span></li>
   <li><a href="images/gallery/phone-02-running-v0.02-large.jpg" data-w="998" data-h="2000"><img src="images/gallery/phone-02-running-v0.02-thumb.jpg" width="640" height="640" loading="lazy" alt="Phone page during a test: step 7 of 13, D9 pull-up, a progress bar and a live chart of the Uno's current."></a><span class="gal-cap">While it runs: the step it is on, problems so far and the Uno's current, live.</span></li>
+</ul>
+<h3 class="gal-group">Test results</h3>
+<p class="gal-lead">The verdict in plain words, the probable cause and what to do, and every check behind it.</p>
+<ul class="gal-grid">
   <li><a href="images/gallery/phone-03-pass-v0.02-large.jpg" data-w="998" data-h="2000"><img src="images/gallery/phone-03-pass-v0.02-thumb.jpg" width="640" height="640" loading="lazy" alt="Phone page result card: a large green PASS, all 13 steps OK, with Copy, Search words, Run details, Re-run and New board buttons."></a><span class="gal-cap">PASS: all 13 steps OK, then Re-run or New board.</span></li>
   <li><a href="images/gallery/phone-04-fail-v0.02-large.jpg" data-w="998" data-h="2000"><img src="images/gallery/phone-04-fail-v0.02-thumb.jpg" width="640" height="640" loading="lazy" alt="Phone page result card: a large red FAIL with the probable cause, pin not connected, and what to do about it."></a><span class="gal-cap">FAIL: the probable cause in plain words, what it means and what to do.</span></li>
   <li><a href="images/gallery/phone-05-search-words-v0.02-large.jpg" data-w="998" data-h="2000"><img src="images/gallery/phone-05-search-words-v0.02-thumb.jpg" width="640" height="640" loading="lazy" alt="A problem on the result card with Copy and Search words buttons, and a note saying the search words were copied."></a><span class="gal-cap">Copy the result for a message, or copy short search words to look the problem up later.</span></li>
   <li><a href="images/gallery/phone-06-details-v0.02-large.jpg" data-w="998" data-h="2000"><img src="images/gallery/phone-06-details-v0.02-thumb.jpg" width="640" height="640" loading="lazy" alt="Run details screen: step 7 pin tests opened, each check with its measured value, its limits and OK, one marked FAIL."></a><span class="gal-cap">Run details: every check of every step, with its value and limits.</span></li>
+</ul>
+<h3 class="gal-group">Saving and restoring sketches</h3>
+<p class="gal-lead">Keep a board's own program: save it, test the board, and put the program back, checked byte by byte.</p>
+<ul class="gal-grid">
   <li><a href="images/gallery/phone-07-put-back-v0.02-large.jpg" data-w="998" data-h="2000"><img src="images/gallery/phone-07-put-back-v0.02-thumb.jpg" width="640" height="640" loading="lazy" alt="Green message on the phone page: save number 19 put back, every byte read back and checked."></a><span class="gal-cap">Restore mode: the board's own program goes back after the test, every byte checked.</span></li>
   <li><a href="images/gallery/phone-08-wrong-board-v0.02-large.jpg" data-w="998" data-h="2000"><img src="images/gallery/phone-08-wrong-board-v0.02-thumb.jpg" width="640" height="640" loading="lazy" alt="Red message on the phone page: save number 20 not put back, because it is an Uno R4 Minima program and the board is an R3."></a><span class="gal-cap">A saved program only goes back into the same kind of board. Otherwise nothing is written.</span></li>
   <li><a href="images/gallery/phone-09-restore-mode-v0.02-large.jpg" data-w="998" data-h="2000"><img src="images/gallery/phone-09-restore-mode-v0.02-thumb.jpg" width="640" height="640" loading="lazy" alt="Next board form with the run mode set to Restore and a line explaining what Restore does."></a><span class="gal-cap">Run modes: Normal, Restore (the board's own program goes back) or Look-only (nothing is written).</span></li>
   <li><a href="images/gallery/phone-10-saved-programs-v0.02-large.jpg" data-w="998" data-h="2000"><img src="images/gallery/phone-10-saved-programs-v0.02-thumb.jpg" width="640" height="640" loading="lazy" alt="Saved programs list: one Uno R4 Minima program opened with download, put back and delete buttons, and one R3 program."></a><span class="gal-cap">Saved programs, marked R3 or R4 Minima: download, put back or delete.</span></li>
+</ul>
+<h3 class="gal-group">History and fixture info</h3>
+<p class="gal-lead">The last runs on this fixture, and the fixture's own details.</p>
+<ul class="gal-grid">
   <li><a href="images/gallery/phone-11-history-v0.02-large.jpg" data-w="998" data-h="2000"><img src="images/gallery/phone-11-history-v0.02-thumb.jpg" width="640" height="640" loading="lazy" alt="Table of the last runs: run number, board number and make, PASS or FAIL with the fault signature, the problem and the time."></a><span class="gal-cap">The last runs on this fixture, with the fault found.</span></li>
   <li><a href="images/gallery/phone-12-fixture-info-v0.02-large.jpg" data-w="998" data-h="2000"><img src="images/gallery/phone-12-fixture-info-v0.02-thumb.jpg" width="640" height="640" loading="lazy" alt="Fixture info screen: fixture number, board revision, display, self-check OK, and the Wi-Fi network with its code hidden."></a><span class="gal-cap">Fixture info: firmware, Wi-Fi and the power-up self-check. The Wi-Fi code is hidden here.</span></li>
 </ul>
@@ -815,6 +829,11 @@ network name, its code and a QR code to join. Click or tap a picture to see it l
 <style>
 .gal-phone .gal-grid a { background: #0b0d10; } /* the screens are dark: no white flash while a thumbnail loads */
 .gal-note { font-size: 13px; color: var(--muted, #5a665f); }
+/* v0.15: the screens in groups, each with a short heading; one per row on narrow screens, where two tall screens side by side are too small to read. */
+.gal-phone .gal-group { margin: 1.8rem 0 .25rem; }
+.gal-phone .gal-lead { margin: 0; color: var(--muted, #5a665f); font-size: 15px; }
+.gal-phone .gal-grid { margin-top: .9rem; grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 2 across: the groups hold 2 or 4 screens, so no row is left with one */
+@media (max-width: 640px) { .gal-phone .gal-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 440px; } }
 /* Viewer: size the phone picture by its own shape, so no white band shows beside the tall screen. */
 .gal-phone .gal-view img { width: auto; height: auto; background: transparent; }
 </style>
@@ -877,7 +896,7 @@ network name, its code and a QR code to join. Click or tap a picture to see it l
 </section>
 
 <footer>
-Uno Test Fixture summary v0.14 · December 21, 2026 · board rev 0.206 · firmware fw 0.101<br>© 2026 Myrtle Technologies · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a> · Name and logo not licensed
+Uno Test Fixture summary v0.15 · December 21, 2026 · board rev 0.206 · firmware fw 0.101<br>© 2026 Myrtle Technologies · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a> · Name and logo not licensed
 </footer>
 </main>
 </div>
